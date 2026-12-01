@@ -1,0 +1,6 @@
+{
+  "name": "Mafatihul Huda Digital Library – E-Book Interaktif",
+  "description": "Platform pembelajaran digital dan perpustakaan elektronik interaktif untuk siswa, guru, dan administrator MA Mafatihul Huda Cipari.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

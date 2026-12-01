@@ -1,0 +1,230 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'faisoljatiwaluyo@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'fullName', 'email', 'role', 'className', 'isActive', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        data.role in ['siswa', 'guru', 'admin'] &&
+        (!('className' in data) || (data.className is string && data.className.size() <= 60)) &&
+        data.isActive is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReadingProgress(data) {
+      return data.keys().hasAll(['userId', 'ebookId', 'currentPage', 'totalPages', 'percentage', 'completed', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'ebookId', 'currentPage', 'totalPages', 'percentage', 'completed', 'updatedAt']) &&
+        isValidId(data.userId) &&
+        isValidId(data.ebookId) &&
+        data.currentPage is int && data.currentPage >= 1 && data.currentPage <= 5000 &&
+        data.totalPages is int && data.totalPages >= 1 && data.totalPages <= 5000 &&
+        data.percentage is int && data.percentage >= 0 && data.percentage <= 100 &&
+        data.completed is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['userId', 'ebookId', 'pageNumber', 'label', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'ebookId', 'pageNumber', 'label', 'createdAt']) &&
+        isValidId(data.userId) &&
+        isValidId(data.ebookId) &&
+        data.pageNumber is int && data.pageNumber >= 1 && data.pageNumber <= 5000 &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidFavorite(data) {
+      return data.keys().hasAll(['userId', 'ebookId', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'ebookId', 'createdAt']) &&
+        isValidId(data.userId) &&
+        isValidId(data.ebookId) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidReadingNote(data) {
+      return data.keys().hasAll(['userId', 'ebookId', 'pageNumber', 'content', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'ebookId', 'pageNumber', 'content', 'highlightText', 'createdAt']) &&
+        isValidId(data.userId) &&
+        isValidId(data.ebookId) &&
+        data.pageNumber is int && data.pageNumber >= 1 && data.pageNumber <= 5000 &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 2000 &&
+        (!('highlightText' in data) || (data.highlightText is string && data.highlightText.size() <= 500)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSchoolSettings(data) {
+      return data.keys().hasAll(['schoolName', 'npsn', 'address', 'publicCatalogEnabled', 'updatedAt']) &&
+        data.keys().hasOnly(['schoolName', 'npsn', 'address', 'publicCatalogEnabled', 'updatedAt']) &&
+        data.schoolName is string && data.schoolName.size() >= 3 && data.schoolName.size() <= 120 &&
+        data.npsn is string && data.npsn.size() >= 4 && data.npsn.size() <= 32 &&
+        data.address is string && data.address.size() >= 5 && data.address.size() <= 240 &&
+        data.publicCatalogEnabled is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Connection test probe (read-only non-existent doc)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Trusted Admins Registry
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow create: if isAdmin() && isValidId(adminId) && isValidAdminRecord(incoming()) && incoming().uid == adminId && incoming().grantedAt == request.time;
+      allow update: if isAdmin() && isValidId(adminId) && isValidAdminRecord(incoming()) && incoming().uid == existing().uid;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+
+    // Users Collection (PII isolated strictly to Owner or Admin)
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (request.auth.uid == userId && incoming().role == 'siswa' && incoming().isActive == true)
+        );
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            request.auth.uid == userId &&
+            incoming().role == existing().role &&
+            incoming().isActive == existing().isActive &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'className', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Reading Progress
+    match /reading_progress/{progressId} {
+      allow get: if isVerified() && isValidId(progressId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && existing().userId == request.auth.uid;
+      allow create: if isVerified() && isValidId(progressId) && isValidReadingProgress(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(progressId) && isValidReadingProgress(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().ebookId == existing().ebookId &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['currentPage', 'totalPages', 'percentage', 'completed', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(progressId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Bookmarks
+    match /bookmarks/{bookmarkId} {
+      allow get: if isVerified() && isValidId(bookmarkId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && existing().userId == request.auth.uid;
+      allow create: if isVerified() && isValidId(bookmarkId) && isValidBookmark(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(bookmarkId) && isValidBookmark(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().ebookId == existing().ebookId &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['label', 'pageNumber'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(bookmarkId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Favorites
+    match /favorites/{favoriteId} {
+      allow get: if isVerified() && isValidId(favoriteId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && existing().userId == request.auth.uid;
+      allow create: if isVerified() && isValidId(favoriteId) && isValidFavorite(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow delete: if isVerified() && isValidId(favoriteId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Reading Notes
+    match /reading_notes/{noteId} {
+      allow get: if isVerified() && isValidId(noteId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && existing().userId == request.auth.uid;
+      allow create: if isVerified() && isValidId(noteId) && isValidReadingNote(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(noteId) && isValidReadingNote(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().ebookId == existing().ebookId &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['content', 'highlightText', 'pageNumber'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(noteId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // School Settings (Public read, Admin-only write)
+    match /school_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow create: if isAdmin() && isValidId(settingId) && isValidSchoolSettings(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(settingId) && isValidSchoolSettings(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

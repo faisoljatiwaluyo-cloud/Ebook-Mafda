@@ -1,0 +1,571 @@
+import { useCallback, useEffect, useState } from 'react';
+import type {
+  ActivityLog,
+  AnalyticsSummary,
+  Announcement,
+  Bookmark,
+  ClassRoom,
+  Ebook,
+  EbookCategory,
+  Quiz,
+  ReadingNote,
+  ReadingProgress,
+  SafeUser,
+  SchoolSettings,
+  Subject,
+} from './types/library';
+import { apiRequest, setAuthToken } from './lib/api';
+import { signOutFirebase } from './lib/firebase';
+import { canAccessSection } from './utils/libraryLogic';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { AppShell } from './components/AppShell';
+import { LandingPage, LoginPage } from './components/PublicPages';
+import {
+  AchievementsView,
+  BookDetailView,
+  CatalogView,
+  FavoritesView,
+  ProfileSettingsView,
+  QuizResultsTableView,
+  ReadingHistoryView,
+  StudentDashboardView,
+  StudentQuizzesView,
+  type StudentDashboardData,
+} from './components/StudentViews';
+import {
+  AnnouncementsManageView,
+  ManageEbooksView,
+  StudentMonitoringView,
+  TeacherDashboardView,
+  type StudentMonitorRow,
+} from './components/TeacherViews';
+import {
+  AdminAcademicView,
+  AdminDashboardView,
+  AdminReportsView,
+  AdminSettingsView,
+  AdminUsersView,
+} from './components/AdminViews';
+import { PdfReaderView } from './components/PdfReaderView';
+import {
+  ManageQuizzesView,
+  QuizRunnerView,
+  type EnrichedAttempt,
+  type EnrichedQuiz,
+} from './components/QuizViews';
+
+interface PublicBootstrap {
+  settings: SchoolSettings;
+  adminClaimed: boolean;
+  stats: {
+    totalStudents: number;
+    totalTeachers: number;
+    totalEbooks: number;
+    totalSubjects: number;
+    totalQuizzes: number;
+  };
+  subjects: Subject[];
+  classes: ClassRoom[];
+  categories: EbookCategory[];
+  publicEbooks: Ebook[];
+}
+
+interface BookDetailBundle {
+  ebook: Ebook;
+  progress: ReadingProgress | null;
+  bookmarks: Bookmark[];
+  notes: ReadingNote[];
+  isFavorite: boolean;
+  relatedQuizzes: Quiz[];
+  recommended: Ebook[];
+}
+
+const PAGE_TITLES: Record<string, string> = {
+  'student-dashboard': 'Beranda Siswa',
+  catalog: 'Katalog E-Book',
+  'book-detail': 'Detail E-Book',
+  reader: 'Pembaca PDF Interaktif',
+  favorites: 'Buku Favorit',
+  history: 'Riwayat Membaca',
+  'student-quizzes': 'Kuis Interaktif',
+  'quiz-runner': 'Pengerjaan Kuis',
+  'quiz-results': 'Hasil Kuis Saya',
+  achievements: 'Pencapaian & Peringkat',
+  profile: 'Profil & Pengaturan Akun',
+  'teacher-dashboard': 'Dashboard Guru',
+  'teacher-ebooks': 'Kelola E-Book',
+  'teacher-upload': 'Upload E-Book Baru',
+  'teacher-quizzes': 'Kelola Kuis & Bank Soal',
+  'teacher-quiz-results': 'Hasil Kuis Siswa',
+  'teacher-monitoring': 'Monitoring Perkembangan Siswa',
+  'teacher-announcements': 'Pengumuman Pembelajaran',
+  'admin-dashboard': 'Dashboard Administrator',
+  'admin-users': 'Manajemen Pengguna',
+  'admin-classes': 'Manajemen Kelas, Mapel & Kategori',
+  'admin-ebooks': 'Manajemen & Moderasi E-Book',
+  'admin-quizzes': 'Manajemen Kuis & Bank Soal',
+  'admin-announcements': 'Manajemen Pengumuman',
+  'admin-reports': 'Laporan, Statistik & Audit Log',
+  'admin-settings': 'Pengaturan Madrasah & Sistem',
+};
+
+function defaultPageForRole(role: SafeUser['role']): string {
+  if (role === 'admin') return 'admin-dashboard';
+  if (role === 'guru') return 'teacher-dashboard';
+  return 'student-dashboard';
+}
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [bootstrap, setBootstrap] = useState<PublicBootstrap | null>(null);
+  const [viewMode, setViewMode] = useState<'landing' | 'login' | 'app'>('landing');
+  const [user, setUser] = useState<SafeUser | null>(null);
+  const [activePage, setActivePage] = useState('student-dashboard');
+
+  // Shared Authenticated Data
+  const [classes, setClasses] = useState<ClassRoom[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [categories, setCategories] = useState<EbookCategory[]>([]);
+  const [settings, setSettings] = useState<SchoolSettings | null>(null);
+  const [ebooks, setEbooks] = useState<Ebook[]>([]);
+  const [quizzes, setQuizzes] = useState<EnrichedQuiz[]>([]);
+  const [attempts, setAttempts] = useState<EnrichedAttempt[]>([]);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+
+  // Role-specific Data
+  const [studentDashboard, setStudentDashboard] = useState<StudentDashboardData | null>(null);
+  const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
+  const [studentMonitoring, setStudentMonitoring] = useState<StudentMonitorRow[]>([]);
+  const [adminUsers, setAdminUsers] = useState<SafeUser[]>([]);
+  const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
+
+  // Active Book / Reader / Quiz context
+  const [activeBookBundle, setActiveBookBundle] = useState<BookDetailBundle | null>(null);
+  const [activeQuizId, setActiveQuizId] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
+  const loadBootstrap = useCallback(async () => {
+    const data = await apiRequest<PublicBootstrap>('/api/public/bootstrap');
+    setBootstrap(data);
+    setSettings(data.settings);
+    setClasses(data.classes);
+    setSubjects(data.subjects);
+    setCategories(data.categories);
+  }, []);
+
+  useEffect(() => {
+    loadBootstrap().catch((err) => console.error('Failed to bootstrap:', err));
+  }, [loadBootstrap]);
+
+  const loadWorkspaceData = useCallback(async (currentUser: SafeUser) => {
+    const [metaRes, ebooksRes, quizzesRes, attemptsRes, annRes] = await Promise.all([
+      apiRequest<{ classes: ClassRoom[]; subjects: Subject[]; categories: EbookCategory[]; settings: SchoolSettings }>('/api/meta'),
+      apiRequest<{ ebooks: Ebook[] }>('/api/ebooks'),
+      apiRequest<{ quizzes: EnrichedQuiz[] }>('/api/quizzes'),
+      apiRequest<{ attempts: EnrichedAttempt[] }>('/api/quiz-attempts'),
+      apiRequest<{ announcements: Announcement[] }>('/api/announcements'),
+    ]);
+
+    setClasses(metaRes.classes);
+    setSubjects(metaRes.subjects);
+    setCategories(metaRes.categories);
+    setSettings(metaRes.settings);
+    setEbooks(ebooksRes.ebooks);
+    setQuizzes(quizzesRes.quizzes);
+    setAttempts(attemptsRes.attempts);
+    setAnnouncements(annRes.announcements);
+
+    if (currentUser.role === 'siswa') {
+      const dash = await apiRequest<StudentDashboardData>('/api/student/dashboard');
+      setStudentDashboard(dash);
+    } else if (currentUser.role === 'guru') {
+      const an = await apiRequest<{ analytics: AnalyticsSummary; studentMonitoring: StudentMonitorRow[] }>('/api/analytics');
+      setAnalytics(an.analytics);
+      setStudentMonitoring(an.studentMonitoring);
+    } else if (currentUser.role === 'admin') {
+      const [an, usrRes, logsRes] = await Promise.all([
+        apiRequest<{ analytics: AnalyticsSummary; studentMonitoring: StudentMonitorRow[] }>('/api/analytics'),
+        apiRequest<{ users: SafeUser[] }>('/api/admin/users'),
+        apiRequest<{ logs: ActivityLog[] }>('/api/admin/activity-logs'),
+      ]);
+      setAnalytics(an.analytics);
+      setStudentMonitoring(an.studentMonitoring);
+      setAdminUsers(usrRes.users);
+      setActivityLogs(logsRes.logs);
+    }
+  }, []);
+
+  const handleLoginSuccess = async (token: string, loggedUser: SafeUser) => {
+    setAuthToken(token);
+    setUser(loggedUser);
+    const startPage = defaultPageForRole(loggedUser.role);
+    setActivePage(startPage);
+    setViewMode('app');
+    await loadWorkspaceData(loggedUser);
+  };
+
+  const handleLogout = async () => {
+    setAuthToken(null);
+    await signOutFirebase();
+    setUser(null);
+    setActiveBookBundle(null);
+    setActiveQuizId(null);
+    setViewMode('landing');
+    loadBootstrap().catch(() => {});
+  };
+
+  const handleNavigate = (pageId: string) => {
+    if (!user) return;
+    if (pageId === 'quiz-runner' || canAccessSection(user.role, pageId)) {
+      setActivePage(pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleOpenBookDetail = async (ebookId: string) => {
+    const bundle = await apiRequest<BookDetailBundle>(`/api/ebooks/${ebookId}`);
+    setActiveBookBundle(bundle);
+    setActivePage('book-detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenReader = async (ebookId: string) => {
+    const bundle = await apiRequest<BookDetailBundle>(`/api/ebooks/${ebookId}`);
+    setActiveBookBundle(bundle);
+    setActivePage('reader');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleToggleFavorite = async (ebookId: string) => {
+    const res = await apiRequest<{ isFavorite: boolean }>('/api/reading/favorites/toggle', {
+      method: 'POST',
+      body: JSON.stringify({ ebookId }),
+    });
+    if (activeBookBundle && activeBookBundle.ebook.id === ebookId) {
+      setActiveBookBundle({ ...activeBookBundle, isFavorite: res.isFavorite });
+    }
+    if (user) {
+      loadWorkspaceData(user).catch(() => {});
+    }
+  };
+
+  const handleStartQuiz = (quizId: string) => {
+    setActiveQuizId(quizId);
+    setActivePage('quiz-runner');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (!bootstrap || !settings) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAF9] dark:bg-[#0B1210]">
+        <div className="text-center space-y-3">
+          <div className="w-9 h-9 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+            Memuat Mafatihul Huda Digital Library...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (viewMode === 'landing') {
+    return (
+      <ErrorBoundary>
+        <LandingPage bootstrap={bootstrap} onGoLogin={() => setViewMode('login')} />
+      </ErrorBoundary>
+    );
+  }
+
+  if (viewMode === 'login' || !user) {
+    return (
+      <ErrorBoundary>
+        <LoginPage
+          settings={settings}
+          onSuccess={handleLoginSuccess}
+          onBackHome={() => setViewMode('landing')}
+        />
+      </ErrorBoundary>
+    );
+  }
+
+  const subjectMap = new Map(subjects.map((s) => [s.id, s.name]));
+  const classMap = new Map(classes.map((c) => [c.id, c.name]));
+  const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
+  const favoriteIds = new Set((studentDashboard?.favorites || []).map((f) => f.ebookId));
+  const progressMap = new Map((studentDashboard?.progress || []).map((p) => [p.ebookId, p]));
+
+  return (
+    <ErrorBoundary>
+      <AppShell
+        user={user}
+        settings={settings}
+        activePage={activePage}
+        pageTitle={PAGE_TITLES[activePage] || settings.appName}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onNavigate={handleNavigate}
+        onLogout={handleLogout}
+      >
+        {/* ======================== SISWA PAGES ======================== */}
+        {user.role === 'siswa' && activePage === 'student-dashboard' && studentDashboard && (
+          <StudentDashboardView
+            user={user}
+            dashboard={studentDashboard}
+            ebooks={ebooks}
+            subjects={subjects}
+            quizzes={quizzes}
+            onOpenBook={handleOpenBookDetail}
+            onReadBook={handleOpenReader}
+            onOpenQuiz={handleStartQuiz}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {user.role === 'siswa' && activePage === 'catalog' && (
+          <CatalogView
+            ebooks={ebooks}
+            subjects={subjects}
+            classes={classes}
+            categories={categories}
+            favoriteIds={favoriteIds}
+            progressMap={progressMap}
+            onOpenBook={handleOpenBookDetail}
+            onToggleFavorite={handleToggleFavorite}
+          />
+        )}
+
+        {user.role === 'siswa' && activePage === 'favorites' && (
+          <FavoritesView
+            ebooks={ebooks}
+            favoriteIds={favoriteIds}
+            subjects={subjects}
+            onOpenBook={handleOpenBookDetail}
+            onToggleFavorite={handleToggleFavorite}
+          />
+        )}
+
+        {user.role === 'siswa' && activePage === 'history' && studentDashboard && (
+          <ReadingHistoryView
+            progressList={studentDashboard.progress}
+            ebooks={ebooks}
+            subjects={subjects}
+            onReadBook={handleOpenReader}
+          />
+        )}
+
+        {user.role === 'siswa' && activePage === 'student-quizzes' && (
+          <StudentQuizzesView
+            quizzes={quizzes}
+            attempts={attempts}
+            onStartQuiz={handleStartQuiz}
+          />
+        )}
+
+        {user.role === 'siswa' && activePage === 'quiz-results' && (
+          <QuizResultsTableView attempts={attempts} />
+        )}
+
+        {user.role === 'siswa' && activePage === 'achievements' && studentDashboard && (
+          <AchievementsView user={user} dashboard={studentDashboard} />
+        )}
+
+        {/* ======================== SHARED READER / DETAIL / QUIZ ======================== */}
+        {activePage === 'book-detail' && activeBookBundle && (
+          <BookDetailView
+            ebook={activeBookBundle.ebook}
+            subjectName={subjectMap.get(activeBookBundle.ebook.subjectId) || 'Umum'}
+            classNameLabel={classMap.get(activeBookBundle.ebook.classId) || '-'}
+            categoryName={categoryMap.get(activeBookBundle.ebook.categoryId) || 'Umum'}
+            progress={activeBookBundle.progress}
+            isFavorite={activeBookBundle.isFavorite}
+            relatedQuizzes={activeBookBundle.relatedQuizzes}
+            recommended={activeBookBundle.recommended}
+            subjects={subjects}
+            onBack={() =>
+              handleNavigate(
+                user.role === 'siswa'
+                  ? 'catalog'
+                  : user.role === 'guru'
+                  ? 'teacher-ebooks'
+                  : 'admin-ebooks'
+              )
+            }
+            onReadNow={() => handleOpenReader(activeBookBundle.ebook.id)}
+            onToggleFavorite={() => handleToggleFavorite(activeBookBundle.ebook.id)}
+            onOpenQuiz={handleStartQuiz}
+            onOpenBook={handleOpenBookDetail}
+          />
+        )}
+
+        {activePage === 'reader' && activeBookBundle && (
+          <PdfReaderView
+            ebook={activeBookBundle.ebook}
+            subjectName={subjectMap.get(activeBookBundle.ebook.subjectId) || 'Umum'}
+            initialProgress={activeBookBundle.progress}
+            initialBookmarks={activeBookBundle.bookmarks}
+            initialNotes={activeBookBundle.notes}
+            relatedQuizzes={activeBookBundle.relatedQuizzes}
+            recommendedBooks={activeBookBundle.recommended}
+            subjects={subjects}
+            darkMode={darkMode}
+            onToggleDark={() => setDarkMode((d) => !d)}
+            onBack={() =>
+              handleNavigate(
+                user.role === 'siswa'
+                  ? 'catalog'
+                  : user.role === 'guru'
+                  ? 'teacher-ebooks'
+                  : 'admin-ebooks'
+              )
+            }
+            onOpenQuiz={handleStartQuiz}
+            onOpenBook={handleOpenBookDetail}
+            onProgressUpdated={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {activePage === 'quiz-runner' && activeQuizId && (
+          <QuizRunnerView
+            quizId={activeQuizId}
+            onBack={() => handleNavigate('student-quizzes')}
+            onCompleted={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {activePage === 'profile' && (
+          <ProfileSettingsView user={user} onUserUpdated={(u) => setUser(u)} />
+        )}
+
+        {/* ======================== GURU PAGES ======================== */}
+        {user.role === 'guru' && activePage === 'teacher-dashboard' && analytics && (
+          <TeacherDashboardView
+            user={user}
+            analytics={analytics}
+            ebooks={ebooks}
+            quizCount={quizzes.length}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {user.role === 'guru' &&
+          (activePage === 'teacher-ebooks' || activePage === 'teacher-upload') && (
+            <ManageEbooksView
+              key={activePage}
+              user={user}
+              ebooks={ebooks}
+              subjects={subjects}
+              classes={classes}
+              categories={categories}
+              initialShowUpload={activePage === 'teacher-upload'}
+              onOpenReader={handleOpenReader}
+              onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+            />
+          )}
+
+        {user.role === 'guru' && activePage === 'teacher-quizzes' && (
+          <ManageQuizzesView
+            user={user}
+            quizzes={quizzes}
+            ebooks={ebooks}
+            subjects={subjects}
+            classes={classes}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {user.role === 'guru' && activePage === 'teacher-quiz-results' && (
+          <QuizResultsTableView attempts={attempts} showStudentColumn />
+        )}
+
+        {user.role === 'guru' && activePage === 'teacher-monitoring' && (
+          <StudentMonitoringView rows={studentMonitoring} classes={classes} />
+        )}
+
+        {user.role === 'guru' && activePage === 'teacher-announcements' && (
+          <AnnouncementsManageView
+            user={user}
+            announcements={announcements}
+            classes={classes}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {/* ======================== ADMIN PAGES ======================== */}
+        {user.role === 'admin' && activePage === 'admin-dashboard' && analytics && (
+          <AdminDashboardView
+            analytics={analytics}
+            settings={settings}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-users' && (
+          <AdminUsersView
+            users={adminUsers}
+            classes={classes}
+            subjects={subjects}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-classes' && (
+          <AdminAcademicView
+            classes={classes}
+            subjects={subjects}
+            categories={categories}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-ebooks' && (
+          <ManageEbooksView
+            user={user}
+            ebooks={ebooks}
+            subjects={subjects}
+            classes={classes}
+            categories={categories}
+            onOpenReader={handleOpenReader}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-quizzes' && (
+          <ManageQuizzesView
+            user={user}
+            quizzes={quizzes}
+            ebooks={ebooks}
+            subjects={subjects}
+            classes={classes}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-announcements' && (
+          <AnnouncementsManageView
+            user={user}
+            announcements={announcements}
+            classes={classes}
+            onRefresh={() => loadWorkspaceData(user).catch(() => {})}
+          />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-reports' && analytics && (
+          <AdminReportsView analytics={analytics} settings={settings} logs={activityLogs} />
+        )}
+
+        {user.role === 'admin' && activePage === 'admin-settings' && (
+          <AdminSettingsView
+            settings={settings}
+            onSettingsUpdated={(s) => {
+              setSettings(s);
+              loadBootstrap().catch(() => {});
+            }}
+          />
+        )}
+      </AppShell>
+    </ErrorBoundary>
+  );
+}

@@ -1,0 +1,1759 @@
+{
+  "users": [
+    {
+      "id": "usr-admin-1",
+      "username": "admin.mafatihulhuda",
+      "email": "admin@mafatihulhuda.sch.id",
+      "fullName": "H. Faisol Jati Waluyo, M.Pd.",
+      "role": "admin",
+      "isActive": true,
+      "avatarColor": "#047857",
+      "phone": "0812-2601-4400",
+      "createdAt": "2026-07-01T07:00:00.000Z",
+      "lastLoginAt": "2026-12-01T05:37:31.644Z",
+      "passwordHash": "7b2084760063cadb01d4b9f65099a3f559fd42da0b2e1bee83009f8d0cc97d517705576f3be113570aecb9df694c2105e407bd0b0d265dbfef82fb74b6e6acb2",
+      "passwordSalt": "b9d3f5e3c0eb100d2621a96b1ced152c"
+    },
+    {
+      "id": "usr-guru-1",
+      "username": "ust.ahmad",
+      "email": "ust.ahmad@mafatihulhuda.sch.id",
+      "fullName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "role": "guru",
+      "isActive": true,
+      "avatarColor": "#065F46",
+      "phone": "0813-2702-1101",
+      "createdAt": "2026-07-02T07:00:00.000Z",
+      "lastLoginAt": "2026-12-01T05:37:44.721Z",
+      "passwordHash": "5a271f94006a000b84b407d89a3601868a1a705e36fcc8879148dc8a38f7767334a7e284bc652989f6f8a02070dccad59bf871b9944199d223f64e5835a4696a",
+      "passwordSalt": "2eee322c1fc8b37a69255aa1e202cd48",
+      "passwordUpdatedAt": "2026-12-01T05:37:42.263Z"
+    },
+    {
+      "id": "usr-guru-2",
+      "username": "ibu.siti",
+      "email": "ibu.siti@mafatihulhuda.sch.id",
+      "fullName": "Siti Rahmawati, S.Pd., M.Si.",
+      "role": "guru",
+      "isActive": true,
+      "avatarColor": "#0F766E",
+      "phone": "0813-2702-1102",
+      "createdAt": "2026-07-02T07:05:00.000Z",
+      "lastLoginAt": "2026-11-30T07:45:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-guru-3",
+      "username": "pak.hendra",
+      "email": "pak.hendra@mafatihulhuda.sch.id",
+      "fullName": "Hendra Wijaya, M.Pd.",
+      "role": "guru",
+      "isActive": true,
+      "avatarColor": "#B45309",
+      "phone": "0813-2702-1103",
+      "createdAt": "2026-07-02T07:10:00.000Z",
+      "lastLoginAt": "2026-11-28T13:20:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-1",
+      "username": "aisyah.xi.ipa1",
+      "email": "aisyah.hidayah@siswa.mafatihulhuda.sch.id",
+      "fullName": "Aisyah Nurul Hidayah",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#059669",
+      "phone": "0856-4700-0101",
+      "createdAt": "2026-07-10T07:00:00.000Z",
+      "lastLoginAt": "2026-12-01T05:37:43.518Z",
+      "passwordHash": "69913dd8e33088252cfba20dd14d8392389f0bbc0419f0628c4ba712ae983efd4a1bbf9040f607df01a4a3ba9d3183519d652340a961aafb84d03a8873d60be8",
+      "passwordSalt": "1f8778f882f11796bbaecf5e7893bebc",
+      "passwordUpdatedAt": "2026-12-01T05:37:37.253Z"
+    },
+    {
+      "id": "usr-siswa-2",
+      "username": "rizki.pratama",
+      "email": "rizki.pratama@siswa.mafatihulhuda.sch.id",
+      "fullName": "Muhammad Rizki Pratama",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#047857",
+      "phone": "0856-4700-0102",
+      "createdAt": "2026-07-10T07:05:00.000Z",
+      "lastLoginAt": "2026-11-29T16:40:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-3",
+      "username": "fatimah.azzahra",
+      "email": "fatimah.azzahra@siswa.mafatihulhuda.sch.id",
+      "fullName": "Fatimah Az-Zahra",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#0D9488",
+      "createdAt": "2026-07-10T07:10:00.000Z",
+      "lastLoginAt": "2026-11-30T08:00:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-4",
+      "username": "zaki.mubarok",
+      "email": "zaki.mubarok@siswa.mafatihulhuda.sch.id",
+      "fullName": "Ahmad Zaki Mubarok",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#15803D",
+      "createdAt": "2026-07-10T07:15:00.000Z",
+      "lastLoginAt": "2026-11-28T19:15:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-5",
+      "username": "nabila.safitri",
+      "email": "nabila.safitri@siswa.mafatihulhuda.sch.id",
+      "fullName": "Nabila Putri Safitri",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#B45309",
+      "createdAt": "2026-07-10T07:20:00.000Z",
+      "lastLoginAt": "2026-11-29T14:00:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-6",
+      "username": "farhan.yusuf",
+      "email": "farhan.yusuf@siswa.mafatihulhuda.sch.id",
+      "fullName": "Farhan Maulana Yusuf",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#047857",
+      "createdAt": "2026-07-10T07:25:00.000Z",
+      "lastLoginAt": "2026-11-27T11:30:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-7",
+      "username": "zahra.khairunnisa",
+      "email": "zahra.khairunnisa@siswa.mafatihulhuda.sch.id",
+      "fullName": "Zahra Khairunnisa",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#0F766E",
+      "createdAt": "2026-07-10T07:30:00.000Z",
+      "lastLoginAt": "2026-11-30T06:50:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-8",
+      "username": "luthfi.hakim",
+      "email": "luthfi.hakim@siswa.mafatihulhuda.sch.id",
+      "fullName": "Luthfi Hakim Ramadhan",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#1D4ED8",
+      "createdAt": "2026-07-10T07:35:00.000Z",
+      "lastLoginAt": "2026-11-26T20:10:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-9",
+      "username": "salma.rahmah",
+      "email": "salma.rahmah@siswa.mafatihulhuda.sch.id",
+      "fullName": "Salma Aulia Rahmah",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#059669",
+      "createdAt": "2026-07-10T07:40:00.000Z",
+      "lastLoginAt": "2026-11-29T18:20:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    },
+    {
+      "id": "usr-siswa-10",
+      "username": "raihan.alfaruq",
+      "email": "raihan.alfaruq@siswa.mafatihulhuda.sch.id",
+      "fullName": "Raihan Al-Faruq",
+      "role": "siswa",
+      "isActive": true,
+      "avatarColor": "#065F46",
+      "createdAt": "2026-07-10T07:45:00.000Z",
+      "lastLoginAt": "2026-11-28T09:45:00.000Z",
+      "passwordHash": "c31e052a7bcae87130032432041ccf8defa2b1bfde5c9c5215f3ea16318dfadb154c7d2b89ee8e248bd21fd3b51a4b55fa7e746039966dc2051fa67244fb6ecf",
+      "passwordSalt": "ce4fd6977178796324adb28b04a14b77"
+    }
+  ],
+  "student_profiles": [
+    {
+      "userId": "usr-siswa-1",
+      "nisn": "0084512901",
+      "classId": "cls-xi-ipa-1",
+      "weeklyTargetPages": 25,
+      "points": 320,
+      "streakDays": 6
+    },
+    {
+      "userId": "usr-siswa-2",
+      "nisn": "0084512902",
+      "classId": "cls-xi-ipa-1",
+      "weeklyTargetPages": 20,
+      "points": 275,
+      "streakDays": 5
+    },
+    {
+      "userId": "usr-siswa-3",
+      "nisn": "0084512903",
+      "classId": "cls-xi-agama",
+      "weeklyTargetPages": 30,
+      "points": 360,
+      "streakDays": 7
+    },
+    {
+      "userId": "usr-siswa-4",
+      "nisn": "0084512904",
+      "classId": "cls-x-ipa-1",
+      "weeklyTargetPages": 20,
+      "points": 195,
+      "streakDays": 3
+    },
+    {
+      "userId": "usr-siswa-5",
+      "nisn": "0084512905",
+      "classId": "cls-xi-ips-1",
+      "weeklyTargetPages": 20,
+      "points": 240,
+      "streakDays": 4
+    },
+    {
+      "userId": "usr-siswa-6",
+      "nisn": "0084512906",
+      "classId": "cls-xii-ipa-1",
+      "weeklyTargetPages": 25,
+      "points": 210,
+      "streakDays": 3
+    },
+    {
+      "userId": "usr-siswa-7",
+      "nisn": "0084512907",
+      "classId": "cls-x-ips-1",
+      "weeklyTargetPages": 20,
+      "points": 290,
+      "streakDays": 5
+    },
+    {
+      "userId": "usr-siswa-8",
+      "nisn": "0084512908",
+      "classId": "cls-xii-ips-1",
+      "weeklyTargetPages": 18,
+      "points": 165,
+      "streakDays": 2
+    },
+    {
+      "userId": "usr-siswa-9",
+      "nisn": "0084512909",
+      "classId": "cls-xi-agama",
+      "weeklyTargetPages": 25,
+      "points": 310,
+      "streakDays": 6
+    },
+    {
+      "userId": "usr-siswa-10",
+      "nisn": "0084512910",
+      "classId": "cls-x-ipa-1",
+      "weeklyTargetPages": 20,
+      "points": 180,
+      "streakDays": 3
+    }
+  ],
+  "teacher_profiles": [
+    {
+      "userId": "usr-guru-1",
+      "nip": "197904122005011004",
+      "subjectIds": [
+        "sub-qh",
+        "sub-fikih",
+        "sub-akidah"
+      ],
+      "classIds": [
+        "cls-x-ipa-1",
+        "cls-xi-ipa-1",
+        "cls-xi-agama"
+      ],
+      "canUploadEbook": true,
+      "canCreateQuiz": true,
+      "canSendAnnouncement": true
+    },
+    {
+      "userId": "usr-guru-2",
+      "nip": "198408232009022007",
+      "subjectIds": [
+        "sub-mtk",
+        "sub-bio",
+        "sub-fis"
+      ],
+      "classIds": [
+        "cls-x-ipa-1",
+        "cls-xi-ipa-1",
+        "cls-xii-ipa-1"
+      ],
+      "canUploadEbook": true,
+      "canCreateQuiz": true,
+      "canSendAnnouncement": true
+    },
+    {
+      "userId": "usr-guru-3",
+      "nip": "198211052008011009",
+      "subjectIds": [
+        "sub-ski",
+        "sub-arab",
+        "sub-bindo",
+        "sub-bing"
+      ],
+      "classIds": [
+        "cls-x-ips-1",
+        "cls-xi-ips-1",
+        "cls-xii-ips-1"
+      ],
+      "canUploadEbook": true,
+      "canCreateQuiz": true,
+      "canSendAnnouncement": true
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls-x-ipa-1",
+      "name": "X IPA 1",
+      "gradeLevel": "X",
+      "major": "IPA",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Siti Rahmawati, S.Pd., M.Si."
+    },
+    {
+      "id": "cls-x-ips-1",
+      "name": "X IPS 1",
+      "gradeLevel": "X",
+      "major": "IPS",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Hendra Wijaya, M.Pd."
+    },
+    {
+      "id": "cls-xi-ipa-1",
+      "name": "XI IPA 1",
+      "gradeLevel": "XI",
+      "major": "IPA",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I"
+    },
+    {
+      "id": "cls-xi-ips-1",
+      "name": "XI IPS 1",
+      "gradeLevel": "XI",
+      "major": "IPS",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Hendra Wijaya, M.Pd."
+    },
+    {
+      "id": "cls-xi-agama",
+      "name": "XI Agama",
+      "gradeLevel": "XI",
+      "major": "Keagamaan",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I"
+    },
+    {
+      "id": "cls-xii-ipa-1",
+      "name": "XII IPA 1",
+      "gradeLevel": "XII",
+      "major": "IPA",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Siti Rahmawati, S.Pd., M.Si."
+    },
+    {
+      "id": "cls-xii-ips-1",
+      "name": "XII IPS 1",
+      "gradeLevel": "XII",
+      "major": "IPS",
+      "academicYear": "2026/2027",
+      "homeroomTeacher": "Hendra Wijaya, M.Pd."
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub-qh",
+      "code": "PAI-01",
+      "name": "Al-Qur'an Hadis",
+      "group": "PAI & Bahasa Arab",
+      "description": "Kajian ilmu Al-Qur'an, tafsir tematik, dan ilmu hadis."
+    },
+    {
+      "id": "sub-fikih",
+      "code": "PAI-02",
+      "name": "Fikih",
+      "group": "PAI & Bahasa Arab",
+      "description": "Hukum ibadah, muamalah kontemporer, dan ushul fikih."
+    },
+    {
+      "id": "sub-akidah",
+      "code": "PAI-03",
+      "name": "Akidah Akhlak",
+      "group": "PAI & Bahasa Arab",
+      "description": "Penguatan tauhid, tasawuf, dan adab pelajar Muslim."
+    },
+    {
+      "id": "sub-ski",
+      "code": "PAI-04",
+      "name": "Sejarah Kebudayaan Islam",
+      "group": "PAI & Bahasa Arab",
+      "description": "Peradaban Islam klasik, masa keemasan ilmu, hingga Islam Nusantara."
+    },
+    {
+      "id": "sub-arab",
+      "code": "BHS-01",
+      "name": "Bahasa Arab",
+      "group": "PAI & Bahasa Arab",
+      "description": "Qawaid, nahwu sharaf, qiraah, dan muhadatsah madrasah."
+    },
+    {
+      "id": "sub-mtk",
+      "code": "MIPA-01",
+      "name": "Matematika",
+      "group": "MIPA",
+      "description": "Matriks, limit fungsi, kalkulus diferensial, dan pemecahan masalah."
+    },
+    {
+      "id": "sub-bio",
+      "code": "MIPA-02",
+      "name": "Biologi",
+      "group": "MIPA",
+      "description": "Biologi sel, jaringan tumbuhan, dan fisiologi sistem organ."
+    },
+    {
+      "id": "sub-fis",
+      "code": "MIPA-03",
+      "name": "Fisika",
+      "group": "MIPA",
+      "description": "Pengukuran, kinematika gerak, dinamika Newton, dan energi."
+    },
+    {
+      "id": "sub-bindo",
+      "code": "BHS-02",
+      "name": "Bahasa Indonesia",
+      "group": "Bahasa & Literasi",
+      "description": "Karya ilmiah, teks editorial, dan apresiasi sastra Indonesia."
+    },
+    {
+      "id": "sub-bing",
+      "code": "BHS-03",
+      "name": "Bahasa Inggris",
+      "group": "Bahasa & Literasi",
+      "description": "Academic reading, analytical exposition, dan komunikasi global."
+    }
+  ],
+  "ebook_categories": [
+    {
+      "id": "cat-pai",
+      "name": "Pendidikan Agama Islam",
+      "slug": "pendidikan-agama-islam",
+      "description": "Buku teks dan kitab kajian keislaman Madrasah Aliyah."
+    },
+    {
+      "id": "cat-sains",
+      "name": "Sains & Matematika",
+      "slug": "sains-matematika",
+      "description": "Modul MIPA berbasis eksperimen dan pemecahan masalah."
+    },
+    {
+      "id": "cat-bahasa",
+      "name": "Bahasa & Sastra",
+      "slug": "bahasa-sastra",
+      "description": "Penguasaan Bahasa Arab, Indonesia, dan Inggris akademik."
+    },
+    {
+      "id": "cat-sejarah",
+      "name": "Sejarah & Peradaban",
+      "slug": "sejarah-peradaban",
+      "description": "Kajian historis peradaban Islam dan kebangsaan."
+    },
+    {
+      "id": "cat-modul",
+      "name": "Modul Persiapan Ujian",
+      "slug": "modul-persiapan-ujian",
+      "description": "Ringkasan materi dan latihan evaluasi akhir semester."
+    },
+    {
+      "id": "cat-pesantren",
+      "name": "Literasi Pesantren",
+      "slug": "literasi-pesantren",
+      "description": "Khazanah kitab kuning dan pembentukan akhlakul karimah."
+    }
+  ],
+  "ebooks": [
+    {
+      "id": "ebk-1",
+      "title": "Al-Qur'an Hadis: Ilmu Tafsir & Ulumul Hadis",
+      "author": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "subjectId": "sub-qh",
+      "categoryId": "cat-pai",
+      "classId": "cls-xi-ipa-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Modul lengkap Al-Qur'an Hadis membahas Ulumul Qur'an, sejarah kodifikasi mushaf, klasifikasi hadis sahih-hasan-daif, serta implementasi Birrul Walidain dan semangat literasi dalam Islam.",
+      "coverUrl": "/src/assets/images/cover_alquran_hadis_1796098027180.jpg",
+      "coverAccent": "#047857",
+      "pdfFilename": "alquran-hadis-xi.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Pengantar Ulumul Qur'an dan Sejarah Kodifikasi",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Klasifikasi Hadis: Sahih, Hasan, dan Daif",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Birrul Walidain dan Etika Pergaulan Remaja",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Semangat Menuntut Ilmu dalam Perspektif Wahyu",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-1",
+      "status": "approved",
+      "readCount": 148,
+      "createdAt": "2026-08-05T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-2",
+      "title": "Fikih Ibadah & Muamalah Kontemporer",
+      "author": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "subjectId": "sub-fikih",
+      "categoryId": "cat-pai",
+      "classId": "cls-xi-agama",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Kajian fikih ibadah dan muamalah modern meliputi Maqashid Syariah, zakat & wakaf produktif, fikih jual beli digital, serta akad perbankan syariah.",
+      "coverUrl": "/src/assets/images/cover_fikih_ibadah_1796098027390.jpg",
+      "coverAccent": "#065F46",
+      "pdfFilename": "fikih-muamalah-xi.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Konsep Maqashid Syariah dalam Hukum Islam",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Zakat, Infak, Sedekah, dan Wakaf Produktif",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Prinsip Jual Beli dan Transaksi Ekonomi Digital",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Perbankan Syariah dan Akad Mudharabah",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-1",
+      "status": "approved",
+      "readCount": 132,
+      "createdAt": "2026-08-06T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-3",
+      "title": "Akidah Akhlak: Penguatan Tauhid & Tasawuf Modern",
+      "author": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "subjectId": "sub-akidah",
+      "categoryId": "cat-pesantren",
+      "classId": "cls-x-ipa-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Penguatan akidah Ahlussunnah wal Jamaah, penghayatan Asmaul Husna, adab pelajar terhadap guru sesuai tradisi pesantren, dan etika bermedia sosial.",
+      "coverUrl": "",
+      "coverAccent": "#0F766E",
+      "pdfFilename": "akidah-akhlak-x.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Hakikat Akidah Islam dan Pilar Keimanan",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Asmaul Husna dan Implementasinya dalam Kehidupan",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Menghindari Akhlak Tercela di Era Media Sosial",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Adab Pelajar terhadap Guru dan Ilmu Pengetahuan",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-1",
+      "status": "approved",
+      "readCount": 119,
+      "createdAt": "2026-08-07T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-4",
+      "title": "Sejarah Kebudayaan Islam: Kejayaan Ilmu & Nusantara",
+      "author": "Hendra Wijaya, M.Pd.",
+      "subjectId": "sub-ski",
+      "categoryId": "cat-sejarah",
+      "classId": "cls-xi-ips-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Menelusuri kejayaan ilmu pengetahuan di Bayt al-Hikmah Baghdad, Andalusia, dakwah kultural Wali Songo, serta kontribusi ulama dan santri bagi kemerdekaan Indonesia.",
+      "coverUrl": "/src/assets/images/cover_sejarah_islam_1796098026898.jpg",
+      "coverAccent": "#115E59",
+      "pdfFilename": "ski-peradaban-islam-xi.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Dinasti Abbasiyah dan Bayt al-Hikmah Baghdad",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Peradaban Islam di Andalusia: Cordoba dan Granada",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Masuknya Islam ke Nusantara dan Peran Wali Songo",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Peran Ulama dan Santri dalam Kemerdekaan Indonesia",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-3",
+      "status": "approved",
+      "readCount": 126,
+      "createdAt": "2026-08-08T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-5",
+      "title": "Matematika Peminatan: Fungsi, Limit & Turunan",
+      "author": "Siti Rahmawati, S.Pd., M.Si.",
+      "subjectId": "sub-mtk",
+      "categoryId": "cat-sains",
+      "classId": "cls-xi-ipa-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Panduan sistematis Matematika Peminatan kelas XI mencakup matriks transformasi geometri, limit fungsi aljabar, turunan dengan aturan rantai, dan optimasi masalah nyata.",
+      "coverUrl": "/src/assets/images/cover_matematika_sains_1796098027101.jpg",
+      "coverAccent": "#047857",
+      "pdfFilename": "matematika-kalkulus-xi.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Konsep Matriks dan Transformasi Geometri",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Pengertian dan Sifat-Sifat Limit Fungsi Aljabar",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Turunan Fungsi (Diferensial) dan Aturan Rantai",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Aplikasi Turunan dalam Optimasi Nyata",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-2",
+      "status": "approved",
+      "readCount": 141,
+      "createdAt": "2026-08-09T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-6",
+      "title": "Bahasa Arab Madrasah: Qawaid, Nahwu & Muhadatsah",
+      "author": "Hendra Wijaya, M.Pd.",
+      "subjectId": "sub-arab",
+      "categoryId": "cat-bahasa",
+      "classId": "cls-x-ips-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Buku ajar Bahasa Arab interaktif mengupas pembagian kata (Isim, Fiil, Harf), struktur Jumlah Ismiyah dan Filiyah, hingga praktik muhadatsah harian di madrasah.",
+      "coverUrl": "/src/assets/images/cover_bahasa_arab_1796098027378.jpg",
+      "coverAccent": "#0D9488",
+      "pdfFilename": "bahasa-arab-x.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Pembagian Kata (Aqsamul Kalimah): Isim, Fiil, dan Huruf",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Jumlah Ismiyah: Mubtada dan Khabar",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Jumlah Filiyah: Fiil, Fail, dan Maful Bih",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Muhadatsah Sehari-hari di Lingkungan Madrasah",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-3",
+      "status": "approved",
+      "readCount": 109,
+      "createdAt": "2026-08-10T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-7",
+      "title": "Biologi Sel, Jaringan Tumbuhan & Sistem Tubuh",
+      "author": "Siti Rahmawati, S.Pd., M.Si.",
+      "subjectId": "sub-bio",
+      "categoryId": "cat-sains",
+      "classId": "cls-xi-ipa-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Eksplorasi struktur organel sel eukariotik, mekanisme difusi-osmosis, jaringan pengangkut xilem-floem tumbuhan, serta sistem peredaran darah manusia.",
+      "coverUrl": "",
+      "coverAccent": "#15803D",
+      "pdfFilename": "biologi-sel-genetika-xi.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Struktur dan Fungsi Organel Sel Eukariotik",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Transpor Membran: Difusi, Osmosis, dan Transpor Aktif",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Jaringan Meristem dan Pengangkut pada Tumbuhan",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Sistem Peredaran Darah Manusia",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-2",
+      "status": "approved",
+      "readCount": 98,
+      "createdAt": "2026-08-11T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-8",
+      "title": "Fisika Dasar: Kinematika, Hukum Newton & Energi",
+      "author": "Siti Rahmawati, S.Pd., M.Si.",
+      "subjectId": "sub-fis",
+      "categoryId": "cat-sains",
+      "classId": "cls-x-ipa-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Konsep dasar Fisika Madrasah Aliyah: pengukuran presisi dengan jangka sorong & mikrometer, gerak lurus GLB/GLBB, tiga Hukum Newton, serta kekekalan energi mekanik.",
+      "coverUrl": "",
+      "coverAccent": "#1E3A5F",
+      "pdfFilename": "fisika-mekanika-x.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Besaran, Satuan SI, dan Pengukuran Presisi",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Gerak Lurus Beraturan (GLB) dan Berubah Beraturan (GLBB)",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Tiga Hukum Gerak Newton dan Gaya Gesek",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Usaha, Energi Mekanik, dan Hukum Kekekalan Energi",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-2",
+      "status": "approved",
+      "readCount": 91,
+      "createdAt": "2026-08-12T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-9",
+      "title": "Bahasa Indonesia: Literasi Ilmiah & Sastra Kritis",
+      "author": "Hendra Wijaya, M.Pd.",
+      "subjectId": "sub-bindo",
+      "categoryId": "cat-bahasa",
+      "classId": "cls-xii-ipa-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Modul Bahasa Indonesia kelas XII untuk mengasah kemampuan menulis karya ilmiah baku, membedah teks editorial, apresiasi sastra, dan surat lamaran profesional.",
+      "coverUrl": "",
+      "coverAccent": "#9A3412",
+      "pdfFilename": "bahasa-indonesia-xii.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Menulis Karya Ilmiah dan Artikel Akademik",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Teks Editorial dan Analisis Opini Publik",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Apresiasi Novel, Cerpen, dan Nilai Kebangsaan",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Surat Lamaran Kerja dan Komunikasi Profesional",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-3",
+      "status": "approved",
+      "readCount": 84,
+      "createdAt": "2026-08-13T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    },
+    {
+      "id": "ebk-10",
+      "title": "Bahasa Inggris Akademik: Reading & Analytical Exposition",
+      "author": "Hendra Wijaya, M.Pd.",
+      "subjectId": "sub-bing",
+      "categoryId": "cat-modul",
+      "classId": "cls-xii-ips-1",
+      "semester": "Ganjil",
+      "publishYear": 2025,
+      "description": "Modul pengayaan Bahasa Inggris akademik berfokus pada teknik skimming-scanning, penulisan Analytical Exposition, Passive Voice, dan presentasi ilmiah global.",
+      "coverUrl": "",
+      "coverAccent": "#3730A3",
+      "pdfFilename": "bahasa-inggris-xii.pdf",
+      "totalPages": 6,
+      "tableOfContents": [
+        {
+          "title": "Sampul & Identitas Modul",
+          "page": 1
+        },
+        {
+          "title": "Daftar Isi & Petunjuk Belajar",
+          "page": 2
+        },
+        {
+          "title": "Bab 1. Strategi Membaca Cepat: Skimming dan Scanning",
+          "page": 3
+        },
+        {
+          "title": "Bab 2. Analytical Exposition Text untuk Esai Akademik",
+          "page": 4
+        },
+        {
+          "title": "Bab 3. Passive Voice dan Conditional Sentences",
+          "page": 5
+        },
+        {
+          "title": "Bab 4. Academic Presentation and Global Islamic Literacy",
+          "page": 6
+        }
+      ],
+      "uploadedBy": "usr-guru-3",
+      "status": "pending",
+      "readCount": 62,
+      "createdAt": "2026-08-14T08:00:00.000Z",
+      "updatedAt": "2026-11-20T08:00:00.000Z"
+    }
+  ],
+  "reading_progress": [
+    {
+      "id": "rp-1",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-1",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-22T08:00:00.000Z",
+      "lastReadAt": "2026-11-29T10:15:00.000Z"
+    },
+    {
+      "id": "rp-2",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-5",
+      "currentPage": 4,
+      "totalPages": 6,
+      "percentage": 67,
+      "pagesReadCount": 4,
+      "completed": false,
+      "startedAt": "2026-11-28T13:00:00.000Z",
+      "lastReadAt": "2026-11-30T08:40:00.000Z"
+    },
+    {
+      "id": "rp-3",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-2",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-18T09:00:00.000Z",
+      "lastReadAt": "2026-11-25T15:00:00.000Z"
+    },
+    {
+      "id": "rp-4",
+      "userId": "usr-siswa-2",
+      "ebookId": "ebk-5",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-20T09:00:00.000Z",
+      "lastReadAt": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "id": "rp-5",
+      "userId": "usr-siswa-2",
+      "ebookId": "ebk-7",
+      "currentPage": 3,
+      "totalPages": 6,
+      "percentage": 50,
+      "pagesReadCount": 3,
+      "completed": false,
+      "startedAt": "2026-11-27T10:00:00.000Z",
+      "lastReadAt": "2026-11-29T16:30:00.000Z"
+    },
+    {
+      "id": "rp-6",
+      "userId": "usr-siswa-3",
+      "ebookId": "ebk-2",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-19T07:30:00.000Z",
+      "lastReadAt": "2026-11-24T11:00:00.000Z"
+    },
+    {
+      "id": "rp-7",
+      "userId": "usr-siswa-3",
+      "ebookId": "ebk-1",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-25T08:00:00.000Z",
+      "lastReadAt": "2026-11-29T19:00:00.000Z"
+    },
+    {
+      "id": "rp-8",
+      "userId": "usr-siswa-3",
+      "ebookId": "ebk-4",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-26T08:00:00.000Z",
+      "lastReadAt": "2026-11-30T07:45:00.000Z"
+    },
+    {
+      "id": "rp-9",
+      "userId": "usr-siswa-4",
+      "ebookId": "ebk-3",
+      "currentPage": 5,
+      "totalPages": 6,
+      "percentage": 83,
+      "pagesReadCount": 5,
+      "completed": false,
+      "startedAt": "2026-11-24T14:00:00.000Z",
+      "lastReadAt": "2026-11-28T19:00:00.000Z"
+    },
+    {
+      "id": "rp-10",
+      "userId": "usr-siswa-5",
+      "ebookId": "ebk-4",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-23T10:00:00.000Z",
+      "lastReadAt": "2026-11-29T13:50:00.000Z"
+    },
+    {
+      "id": "rp-11",
+      "userId": "usr-siswa-7",
+      "ebookId": "ebk-6",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-21T09:00:00.000Z",
+      "lastReadAt": "2026-11-30T06:45:00.000Z"
+    },
+    {
+      "id": "rp-12",
+      "userId": "usr-siswa-9",
+      "ebookId": "ebk-2",
+      "currentPage": 6,
+      "totalPages": 6,
+      "percentage": 100,
+      "pagesReadCount": 6,
+      "completed": true,
+      "startedAt": "2026-11-22T09:00:00.000Z",
+      "lastReadAt": "2026-11-29T18:10:00.000Z"
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "bm-1",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-1",
+      "pageNumber": 4,
+      "label": "Syarat 5 Hadis Sahih (Penting untuk UAS)",
+      "createdAt": "2026-11-28T10:00:00.000Z"
+    },
+    {
+      "id": "bm-2",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-5",
+      "pageNumber": 4,
+      "label": "Rumus Limit & Pemfaktoran",
+      "createdAt": "2026-11-30T08:30:00.000Z"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "fav-1",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-1",
+      "createdAt": "2026-11-22T08:10:00.000Z"
+    },
+    {
+      "id": "fav-2",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-5",
+      "createdAt": "2026-11-28T13:10:00.000Z"
+    },
+    {
+      "id": "fav-3",
+      "userId": "usr-siswa-3",
+      "ebookId": "ebk-2",
+      "createdAt": "2026-11-19T08:00:00.000Z"
+    }
+  ],
+  "reading_notes": [
+    {
+      "id": "note-1",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-1",
+      "pageNumber": 3,
+      "content": "Tiga tahap kodifikasi mushaf: Masa Rasulullah SAW, Abu Bakar Ash-Shiddiq, dan Utsman bin Affan.",
+      "highlightText": "Zaid bin Tsabit memimpin tim penghimpunan mushaf",
+      "highlightColor": "emerald",
+      "createdAt": "2026-11-28T10:15:00.000Z"
+    },
+    {
+      "id": "note-2",
+      "userId": "usr-siswa-1",
+      "ebookId": "ebk-5",
+      "pageNumber": 3,
+      "content": "Ingat rumus determinan matriks 2x2: ad - bc. Jika 0 berarti singular (tidak ada invers).",
+      "highlightText": "Matriks memiliki invers apabila nilai determinannya tidak sama dengan nol.",
+      "highlightColor": "amber",
+      "createdAt": "2026-11-30T08:35:00.000Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-1",
+      "title": "Evaluasi Ulumul Qur'an & Klasifikasi Hadis",
+      "description": "Uji pemahaman materi kodifikasi mushaf, syarat hadis sahih, serta adab menuntut ilmu dari e-book Al-Qur'an Hadis.",
+      "ebookId": "ebk-1",
+      "subjectId": "sub-qh",
+      "classId": "cls-xi-ipa-1",
+      "timeLimitMinutes": 15,
+      "passingScore": 75,
+      "isPublished": true,
+      "createdBy": "usr-guru-1",
+      "createdAt": "2026-09-01T08:00:00.000Z",
+      "updatedAt": "2026-11-10T08:00:00.000Z"
+    },
+    {
+      "id": "quiz-2",
+      "title": "Kuis Fikih Muamalah & Maqashid Syariah",
+      "description": "Latihan soal interaktif tentang lima pokok Maqashid Syariah, zakat produktif, dan prinsip transaksi ekonomi digital halal.",
+      "ebookId": "ebk-2",
+      "subjectId": "sub-fikih",
+      "classId": "cls-xi-agama",
+      "timeLimitMinutes": 15,
+      "passingScore": 75,
+      "isPublished": true,
+      "createdBy": "usr-guru-1",
+      "createdAt": "2026-09-05T08:00:00.000Z",
+      "updatedAt": "2026-11-12T08:00:00.000Z"
+    },
+    {
+      "id": "quiz-3",
+      "title": "Kuis Matematika: Matriks, Limit & Turunan",
+      "description": "Pengujian konsep determinan matriks, sifat limit aljabar, aturan turunan, dan titik stasioner.",
+      "ebookId": "ebk-5",
+      "subjectId": "sub-mtk",
+      "classId": "cls-xi-ipa-1",
+      "timeLimitMinutes": 20,
+      "passingScore": 75,
+      "isPublished": true,
+      "createdBy": "usr-guru-2",
+      "createdAt": "2026-09-10T08:00:00.000Z",
+      "updatedAt": "2026-11-14T08:00:00.000Z"
+    },
+    {
+      "id": "quiz-4",
+      "title": "Kuis Sejarah Peradaban Islam & Nusantara",
+      "description": "Evaluasi kejayaan Bayt al-Hikmah Baghdad, ilmuwan Muslim klasik, dakwah Wali Songo, dan Resolusi Jihad.",
+      "ebookId": "ebk-4",
+      "subjectId": "sub-ski",
+      "classId": "cls-xi-ips-1",
+      "timeLimitMinutes": 15,
+      "passingScore": 75,
+      "isPublished": true,
+      "createdBy": "usr-guru-3",
+      "createdAt": "2026-09-12T08:00:00.000Z",
+      "updatedAt": "2026-11-15T08:00:00.000Z"
+    },
+    {
+      "id": "quiz-5",
+      "title": "Kuis Qawaid & Struktur Kalimat Bahasa Arab",
+      "description": "Latihan mengenali Isim, Fiil, Harf, Mubtada-Khabar, serta kosakata lingkungan madrasah.",
+      "ebookId": "ebk-6",
+      "subjectId": "sub-arab",
+      "classId": "cls-x-ips-1",
+      "timeLimitMinutes": 12,
+      "passingScore": 70,
+      "isPublished": true,
+      "createdBy": "usr-guru-3",
+      "createdAt": "2026-09-15T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-101",
+      "quizId": "quiz-1",
+      "type": "multiple_choice",
+      "prompt": "Siapakah sahabat Nabi yang memimpin tim penghimpunan mushaf Al-Qur'an pada masa Khalifah Abu Bakar dan Utsman?",
+      "options": [
+        "Zaid bin Tsabit",
+        "Khalid bin Walid",
+        "Bilal bin Rabah",
+        "Salman Al-Farisi"
+      ],
+      "correctAnswer": "Zaid bin Tsabit",
+      "explanation": "Zaid bin Tsabit dipercaya sebagai ketua tim penghimpunan dan penyalinan mushaf karena ketelitian dan hafalannya.",
+      "points": 25,
+      "orderIndex": 1
+    },
+    {
+      "id": "q-102",
+      "quizId": "quiz-1",
+      "type": "multiple_choice",
+      "prompt": "Tiga unsur utama yang wajib dipelajari dalam ilmu hadis adalah...",
+      "options": [
+        "Sanad, Matan, dan Rawi",
+        "Tajwid, Makhraj, dan Waqaf",
+        "Rukun, Syarat, dan Sunnah",
+        "Qiyas, Ijma, dan Istihsan"
+      ],
+      "correctAnswer": "Sanad, Matan, dan Rawi",
+      "explanation": "Sanad adalah mata rantai periwayat, Matan adalah isi redaksi hadis, dan Rawi adalah periwayat hadis.",
+      "points": 25,
+      "orderIndex": 2
+    },
+    {
+      "id": "q-103",
+      "quizId": "quiz-1",
+      "type": "true_false",
+      "prompt": "Hadis Sahih mensyaratkan sanad yang bersambung, perawi adil, dhabit, tidak syadz, serta bebas dari illat.",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "correctAnswer": "Benar",
+      "explanation": "Kelima syarat tersebut merupakan standar baku ulama hadis untuk menetapkan kesahihan sebuah hadis.",
+      "points": 25,
+      "orderIndex": 3
+    },
+    {
+      "id": "q-104",
+      "quizId": "quiz-1",
+      "type": "short_answer",
+      "prompt": "Apa istilah ilmu yang mempelajari sebab-sebab historis turunnya suatu ayat Al-Qur'an?",
+      "correctAnswer": "Asbabun Nuzul",
+      "acceptedAnswers": [
+        "Asbab al-Nuzul",
+        "Asbabunnuzul"
+      ],
+      "explanation": "Asbabun Nuzul adalah peristiwa atau pertanyaan yang melatarbelakangi turunnya ayat Al-Qur'an.",
+      "points": 25,
+      "orderIndex": 4
+    },
+    {
+      "id": "q-201",
+      "quizId": "quiz-2",
+      "type": "multiple_choice",
+      "prompt": "Berikut ini yang BUKAN termasuk lima pokok Maqashid Syariah (Al-Kulliyat Al-Khams) adalah...",
+      "options": [
+        "Hifzh ad-Din (Menjaga Agama)",
+        "Hifzh al-Aql (Menjaga Akal)",
+        "Hifzh al-Mal (Menjaga Harta)",
+        "Hifzh as-Suhrah (Menjaga Popularitas)"
+      ],
+      "correctAnswer": "Hifzh as-Suhrah (Menjaga Popularitas)",
+      "explanation": "Lima pokok Maqashid Syariah adalah menjaga agama, jiwa, akal, keturunan, dan harta.",
+      "points": 25,
+      "orderIndex": 1
+    },
+    {
+      "id": "q-202",
+      "quizId": "quiz-2",
+      "type": "true_false",
+      "prompt": "Dalam akad Mudharabah, keuntungan dibagi berdasarkan nisbah yang telah disepakati di awal akad.",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "correctAnswer": "Benar",
+      "explanation": "Akad Mudharabah menetapkan pembagian keuntungan secara proporsional (nisbah) sejak awal perjanjian.",
+      "points": 25,
+      "orderIndex": 2
+    },
+    {
+      "id": "q-203",
+      "quizId": "quiz-2",
+      "type": "multiple_choice",
+      "prompt": "Berapakah nisab zakat emas menurut mayoritas ulama fikih?",
+      "options": [
+        "50 gram",
+        "85 gram",
+        "120 gram",
+        "200 gram"
+      ],
+      "correctAnswer": "85 gram",
+      "explanation": "Nisab zakat emas setara 85 gram emas murni dengan kadar zakat 2,5 persen setelah mencapai haul satu tahun.",
+      "points": 25,
+      "orderIndex": 3
+    },
+    {
+      "id": "q-204",
+      "quizId": "quiz-2",
+      "type": "short_answer",
+      "prompt": "Sebutkan istilah hak pilih bagi pembeli untuk meneruskan atau membatalkan transaksi jika barang terdapat cacat!",
+      "correctAnswer": "Khiyar",
+      "acceptedAnswers": [
+        "Khiyar Aib",
+        "Al-Khiyar"
+      ],
+      "explanation": "Khiyar melindungi hak konsumen dan penjual agar transaksi terbebas dari kerugian.",
+      "points": 25,
+      "orderIndex": 4
+    },
+    {
+      "id": "q-301",
+      "quizId": "quiz-3",
+      "type": "multiple_choice",
+      "prompt": "Jika f(x) = 3x^4 - 5x^2 + 7, maka turunan pertama f'(x) adalah...",
+      "options": [
+        "12x^3 - 10x",
+        "12x^3 - 5x",
+        "3x^3 - 10x",
+        "12x^4 - 10x"
+      ],
+      "correctAnswer": "12x^3 - 10x",
+      "explanation": "Menggunakan aturan pangkat: d/dx(3x^4) = 12x^3, d/dx(-5x^2) = -10x, dan turunan konstanta 7 adalah 0.",
+      "points": 25,
+      "orderIndex": 1
+    },
+    {
+      "id": "q-302",
+      "quizId": "quiz-3",
+      "type": "true_false",
+      "prompt": "Sebuah matriks persegi 2x2 selalu memiliki invers meskipun nilai determinannya sama dengan 0.",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "correctAnswer": "Salah",
+      "explanation": "Matriks dengan determinan 0 disebut matriks singular dan tidak memiliki invers.",
+      "points": 25,
+      "orderIndex": 2
+    },
+    {
+      "id": "q-303",
+      "quizId": "quiz-3",
+      "type": "multiple_choice",
+      "prompt": "Syarat sebuah titik x = c menjadi titik stasioner fungsi f(x) adalah...",
+      "options": [
+        "f'(c) = 0",
+        "f'(c) > 0",
+        "f(c) = 1",
+        "f''(c) = 0"
+      ],
+      "correctAnswer": "f'(c) = 0",
+      "explanation": "Titik stasioner terjadi saat gradien garis singgung atau turunan pertama bernilai nol.",
+      "points": 25,
+      "orderIndex": 3
+    },
+    {
+      "id": "q-304",
+      "quizId": "quiz-3",
+      "type": "short_answer",
+      "prompt": "Hitung nilai determinan dari matriks 2x2 dengan baris pertama [4, 2] dan baris kedua [3, 5]!",
+      "correctAnswer": "14",
+      "acceptedAnswers": [
+        "14",
+        "empat belas"
+      ],
+      "explanation": "Determinan = (4 * 5) - (2 * 3) = 20 - 6 = 14.",
+      "points": 25,
+      "orderIndex": 4
+    },
+    {
+      "id": "q-401",
+      "quizId": "quiz-4",
+      "type": "multiple_choice",
+      "prompt": "Pusat perpustakaan dan akademi riset legendaris di Baghdad pada masa Dinasti Abbasiyah bernama...",
+      "options": [
+        "Bayt al-Hikmah",
+        "Al-Azhar",
+        "Istana Alhambra",
+        "Darul Arqam"
+      ],
+      "correctAnswer": "Bayt al-Hikmah",
+      "explanation": "Bayt al-Hikmah menjadi pusat penerjemahan dan pengembangan sains dunia pada masa Abbasiyah.",
+      "points": 25,
+      "orderIndex": 1
+    },
+    {
+      "id": "q-402",
+      "quizId": "quiz-4",
+      "type": "true_false",
+      "prompt": "Hari Santri Nasional diperingati setiap tanggal 22 Oktober untuk mengenang Resolusi Jihad 1945.",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "correctAnswer": "Benar",
+      "explanation": "Resolusi Jihad 22 Oktober 1945 menggerakkan semangat perjuangan mempertahankan kemerdekaan RI.",
+      "points": 25,
+      "orderIndex": 2
+    },
+    {
+      "id": "q-403",
+      "quizId": "quiz-4",
+      "type": "multiple_choice",
+      "prompt": "Ilmuwan Muslim yang menulis kitab kedokteran monumental Al-Qanun fi al-Thibb adalah...",
+      "options": [
+        "Ibnu Sina",
+        "Al-Khwarizmi",
+        "Ibnu Khaldun",
+        "Al-Farabi"
+      ],
+      "correctAnswer": "Ibnu Sina",
+      "explanation": "Ibnu Sina (Avicenna) menulis Al-Qanun fi al-Thibb yang menjadi rujukan kedokteran dunia.",
+      "points": 25,
+      "orderIndex": 3
+    },
+    {
+      "id": "q-404",
+      "quizId": "quiz-4",
+      "type": "short_answer",
+      "prompt": "Kesultanan Islam pertama yang berdiri di wilayah Nusantara (Aceh) adalah...",
+      "correctAnswer": "Samudra Pasai",
+      "acceptedAnswers": [
+        "Samudera Pasai",
+        "Kerajaan Samudra Pasai",
+        "Kesultanan Samudra Pasai"
+      ],
+      "explanation": "Kesultanan Samudra Pasai merupakan kerajaan Islam pertama di Nusantara pada abad ke-13 M.",
+      "points": 25,
+      "orderIndex": 4
+    },
+    {
+      "id": "q-501",
+      "quizId": "quiz-5",
+      "type": "multiple_choice",
+      "prompt": "Kalimat bahasa Arab yang diawali oleh kata benda (Isim) dan tersusun atas Mubtada serta Khabar disebut...",
+      "options": [
+        "Jumlah Ismiyah",
+        "Jumlah Fi'liyah",
+        "Idhafah",
+        "Naat Manut"
+      ],
+      "correctAnswer": "Jumlah Ismiyah",
+      "explanation": "Jumlah Ismiyah diawali Isim dengan struktur inti Mubtada dan Khabar.",
+      "points": 35,
+      "orderIndex": 1
+    },
+    {
+      "id": "q-502",
+      "quizId": "quiz-5",
+      "type": "true_false",
+      "prompt": "Kata kerja bentuk perintah dalam Bahasa Arab disebut Fi'il Amr.",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "correctAnswer": "Benar",
+      "explanation": "Fi'il terbagi menjadi Madhi (lampau), Mudhari' (sedang/akan), dan Amr (perintah).",
+      "points": 30,
+      "orderIndex": 2
+    },
+    {
+      "id": "q-503",
+      "quizId": "quiz-5",
+      "type": "short_answer",
+      "prompt": "Apa arti kata Bahasa Arab \"Al-Maktabah\" dalam Bahasa Indonesia?",
+      "correctAnswer": "Perpustakaan",
+      "acceptedAnswers": [
+        "Perpustakaan",
+        "Toko Buku"
+      ],
+      "explanation": "Al-Maktabah berarti perpustakaan dalam kosakata sehari-hari di madrasah.",
+      "points": 35,
+      "orderIndex": 3
+    }
+  ],
+  "quiz_attempts": [
+    {
+      "id": "qa-1",
+      "quizId": "quiz-1",
+      "userId": "usr-siswa-1",
+      "score": 100,
+      "earnedPoints": 100,
+      "maxPoints": 100,
+      "correctCount": 4,
+      "totalQuestions": 4,
+      "passed": true,
+      "durationSeconds": 245,
+      "submittedAt": "2026-11-29T10:30:00.000Z"
+    },
+    {
+      "id": "qa-2",
+      "quizId": "quiz-2",
+      "userId": "usr-siswa-3",
+      "score": 100,
+      "earnedPoints": 100,
+      "maxPoints": 100,
+      "correctCount": 4,
+      "totalQuestions": 4,
+      "passed": true,
+      "durationSeconds": 210,
+      "submittedAt": "2026-11-28T11:20:00.000Z"
+    },
+    {
+      "id": "qa-3",
+      "quizId": "quiz-3",
+      "userId": "usr-siswa-2",
+      "score": 75,
+      "earnedPoints": 75,
+      "maxPoints": 100,
+      "correctCount": 3,
+      "totalQuestions": 4,
+      "passed": true,
+      "durationSeconds": 320,
+      "submittedAt": "2026-11-28T16:45:00.000Z"
+    },
+    {
+      "id": "qa-4",
+      "quizId": "quiz-4",
+      "userId": "usr-siswa-5",
+      "score": 100,
+      "earnedPoints": 100,
+      "maxPoints": 100,
+      "correctCount": 4,
+      "totalQuestions": 4,
+      "passed": true,
+      "durationSeconds": 195,
+      "submittedAt": "2026-11-29T14:15:00.000Z"
+    },
+    {
+      "id": "qa-5",
+      "quizId": "quiz-5",
+      "userId": "usr-siswa-7",
+      "score": 100,
+      "earnedPoints": 100,
+      "maxPoints": 100,
+      "correctCount": 3,
+      "totalQuestions": 3,
+      "passed": true,
+      "durationSeconds": 160,
+      "submittedAt": "2026-11-30T07:05:00.000Z"
+    },
+    {
+      "id": "qa-6",
+      "quizId": "quiz-2",
+      "userId": "usr-siswa-9",
+      "score": 75,
+      "earnedPoints": 75,
+      "maxPoints": 100,
+      "correctCount": 3,
+      "totalQuestions": 4,
+      "passed": true,
+      "durationSeconds": 280,
+      "submittedAt": "2026-11-29T18:30:00.000Z"
+    }
+  ],
+  "quiz_answers": [],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "Pekan Literasi Digital & Tantangan Membaca Semester Ganjil",
+      "content": "Seluruh siswa MA Mafatihul Huda Cipari diharapkan menuntaskan minimal 2 e-book mata pelajaran dan mengerjakan kuis interaktif sebelum pelaksanaan Penilaian Akhir Semester (PAS). Siswa dengan poin tertinggi akan menerima piagam penghargaan dari Kepala Madrasah.",
+      "authorId": "usr-admin-1",
+      "authorName": "H. Faisol Jati Waluyo, M.Pd.",
+      "authorRole": "admin",
+      "targetClassId": "all",
+      "priority": "penting",
+      "createdAt": "2026-11-28T07:30:00.000Z"
+    },
+    {
+      "id": "ann-2",
+      "title": "Tugas Membaca & Kuis Al-Qur'an Hadis Bab 1-2",
+      "content": "Assalamu'alaikum anak-anak kelas XI IPA 1. Silakan pelajari E-Book Al-Qur'an Hadis Bab 1 dan 2, buat catatan pribadi poin inti, lalu kerjakan Kuis Evaluasi Ulumul Qur'an paling lambat Jumat pukul 16.00 WIB.",
+      "authorId": "usr-guru-1",
+      "authorName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "authorRole": "guru",
+      "targetClassId": "cls-xi-ipa-1",
+      "priority": "normal",
+      "createdAt": "2026-11-29T08:00:00.000Z"
+    },
+    {
+      "id": "ann-3",
+      "title": "Modul Baru Matematika Peminatan: Limit & Turunan",
+      "content": "Modul Matematika Peminatan sudah dapat dibaca secara interaktif. Pastikan mencoba latihan determinan matriks dan turunan fungsi sebelum pertemuan tatap muka hari Rabu.",
+      "authorId": "usr-guru-2",
+      "authorName": "Siti Rahmawati, S.Pd., M.Si.",
+      "authorRole": "guru",
+      "targetClassId": "all",
+      "priority": "normal",
+      "createdAt": "2026-11-30T07:15:00.000Z"
+    }
+  ],
+  "achievements": [],
+  "activity_logs": [
+    {
+      "id": "log-37e726f2",
+      "userId": "usr-guru-1",
+      "userName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "userRole": "guru",
+      "action": "LOGIN",
+      "targetType": "session",
+      "details": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I masuk ke platform sebagai guru",
+      "createdAt": "2026-12-01T05:37:44.722Z"
+    },
+    {
+      "id": "log-cc846ec2",
+      "userId": "usr-siswa-1",
+      "userName": "Aisyah Nurul Hidayah",
+      "userRole": "siswa",
+      "action": "LOGIN",
+      "targetType": "session",
+      "details": "Aisyah Nurul Hidayah masuk ke platform sebagai siswa",
+      "createdAt": "2026-12-01T05:37:43.520Z"
+    },
+    {
+      "id": "log-dfe72752",
+      "userId": "usr-admin-1",
+      "userName": "H. Faisol Jati Waluyo, M.Pd.",
+      "userRole": "admin",
+      "action": "RESET_CREDENTIALS",
+      "targetType": "user",
+      "targetId": "usr-guru-1",
+      "details": "Memperbarui kata sandi baru untuk guru Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "createdAt": "2026-12-01T05:37:42.264Z"
+    },
+    {
+      "id": "log-1eca262f",
+      "userId": "usr-admin-1",
+      "userName": "H. Faisol Jati Waluyo, M.Pd.",
+      "userRole": "admin",
+      "action": "RESET_CREDENTIALS",
+      "targetType": "user",
+      "targetId": "usr-siswa-1",
+      "details": "Memperbarui username menjadi @aisyah.xi.ipa1 dan kata sandi baru untuk siswa Aisyah Nurul Hidayah",
+      "createdAt": "2026-12-01T05:37:37.253Z"
+    },
+    {
+      "id": "log-793bd21d",
+      "userId": "usr-admin-1",
+      "userName": "H. Faisol Jati Waluyo, M.Pd.",
+      "userRole": "admin",
+      "action": "CLAIM_INITIAL_ADMIN",
+      "targetType": "user",
+      "targetId": "usr-admin-1",
+      "details": "Aktivasi dan penetapan kata sandi awal akun Administrator",
+      "createdAt": "2026-12-01T05:37:31.645Z"
+    },
+    {
+      "id": "log-1",
+      "userId": "usr-admin-1",
+      "userName": "H. Faisol Jati Waluyo, M.Pd.",
+      "userRole": "admin",
+      "action": "PUBLISH_ANNOUNCEMENT",
+      "targetType": "announcement",
+      "targetId": "ann-1",
+      "details": "Menerbitkan pengumuman Pekan Literasi Digital Semester Ganjil",
+      "createdAt": "2026-11-28T07:30:00.000Z"
+    },
+    {
+      "id": "log-2",
+      "userId": "usr-guru-1",
+      "userName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "userRole": "guru",
+      "action": "UPLOAD_EBOOK",
+      "targetType": "ebook",
+      "targetId": "ebk-1",
+      "details": "Mengunggah e-book Al-Qur'an Hadis: Ilmu Tafsir & Ulumul Hadis",
+      "createdAt": "2026-11-28T09:10:00.000Z"
+    },
+    {
+      "id": "log-3",
+      "userId": "usr-siswa-1",
+      "userName": "Aisyah Nurul Hidayah",
+      "userRole": "siswa",
+      "action": "COMPLETE_QUIZ",
+      "targetType": "quiz",
+      "targetId": "quiz-1",
+      "details": "Menyelesaikan Evaluasi Ulumul Qur'an dengan nilai 100",
+      "createdAt": "2026-11-29T10:30:00.000Z"
+    },
+    {
+      "id": "log-4",
+      "userId": "usr-guru-3",
+      "userName": "Hendra Wijaya, M.Pd.",
+      "userRole": "guru",
+      "action": "SUBMIT_EBOOK_MODERATION",
+      "targetType": "ebook",
+      "targetId": "ebk-10",
+      "details": "Mengajukan moderasi e-book Bahasa Inggris Akademik",
+      "createdAt": "2026-11-29T13:20:00.000Z"
+    }
+  ],
+  "school_settings": {
+    "id": "main",
+    "schoolName": "MA Mafatihul Huda Cipari",
+    "appName": "Mafatihul Huda Digital Library",
+    "tagline": "Platform E-Book Interaktif & Pembelajaran Digital Madrasah Aliyah",
+    "npsn": "20364812",
+    "accreditation": "Terakreditasi A",
+    "address": "Jl. Raya Cipari No. 42, Kec. Cipari, Kab. Cilacap, Jawa Tengah 53262",
+    "phone": "(0280) 6261420",
+    "email": "perpustakaan@mafatihulhuda.sch.id",
+    "website": "https://mafatihulhuda.sch.id",
+    "principalName": "H. Faisol Jati Waluyo, M.Pd.",
+    "logoUrl": "",
+    "publicCatalogEnabled": true,
+    "academicYear": "2026/2027",
+    "updatedAt": "2026-12-01T05:37:09.314Z"
+  },
+  "adminClaimed": true
+}
