@@ -18,16 +18,44 @@ export const UPLOADS_DIR = path.resolve(RUNTIME_BASE_DIR, 'uploads');
 export const PDF_DIR = path.join(UPLOADS_DIR, 'pdfs');
 export const MEDIA_DIR = path.join(UPLOADS_DIR, 'media');
 
-const SESSION_SECRET =
-  process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16
-    ? process.env.SESSION_SECRET.trim()
-    : crypto.randomBytes(32).toString('hex');
+function resolveSessionSecret(): string {
+  const explicit = process.env.SESSION_SECRET?.trim();
+  if (explicit && explicit.length >= 16) {
+    return explicit;
+  }
 
-if (IS_VERCEL && !(process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16)) {
-  console.warn(
-    '[Mafatihul Huda] SESSION_SECRET belum disetel (minimal 16 karakter) di Vercel Environment Variables. Sesi login dapat berakhir saat serverless cold start.'
-  );
+  // In multi-container serverless deployments (e.g. Vercel), concurrent requests
+  // right after login can hit different containers. Derive a deterministic key
+  // from server-side environment variables so containers agree on HMAC tokens.
+  const envEntropy = [
+    process.env.INITIAL_ADMIN_PASSWORD?.trim(),
+    process.env.GEMINI_API_KEY?.trim(),
+    process.env.VERCEL_PROJECT_ID?.trim(),
+    process.env.VERCEL_ORG_ID?.trim(),
+    process.env.VERCEL_DEPLOYMENT_ID?.trim(),
+    process.env.VERCEL_URL?.trim(),
+  ].filter(Boolean);
+
+  if (IS_VERCEL && envEntropy.length > 0) {
+    console.warn(
+      '[Mafatihul Huda] SESSION_SECRET belum disetel (minimal 16 karakter) di Vercel Environment Variables. Menggunakan kunci turunan deployment; disarankan mengatur SESSION_SECRET secara eksplisit.'
+    );
+    return crypto
+      .createHmac('sha256', envEntropy.join('|'))
+      .update('mafatihul-huda-session-key-v1')
+      .digest('hex');
+  }
+
+  if (IS_VERCEL) {
+    console.warn(
+      '[Mafatihul Huda] SESSION_SECRET belum disetel (minimal 16 karakter) di Vercel Environment Variables. Sesi login dapat berakhir saat serverless cold start.'
+    );
+  }
+
+  return crypto.randomBytes(32).toString('hex');
 }
+
+const SESSION_SECRET = resolveSessionSecret();
 
 interface SessionPayload {
   userId: string;

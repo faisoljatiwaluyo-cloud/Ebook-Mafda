@@ -140,6 +140,8 @@ export default function App() {
   const [studentMonitoring, setStudentMonitoring] = useState<StudentMonitorRow[]>([]);
   const [adminUsers, setAdminUsers] = useState<SafeUser[]>([]);
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
+  const [workspaceLoading, setWorkspaceLoading] = useState(false);
+  const [workspaceError, setWorkspaceError] = useState<string | null>(null);
 
   // Active Book / Reader / Quiz context
   const [activeBookBundle, setActiveBookBundle] = useState<BookDetailBundle | null>(null);
@@ -176,46 +178,63 @@ export default function App() {
   }, [loadBootstrap]);
 
   const loadWorkspaceData = useCallback(async (currentUser: SafeUser) => {
-    const [metaRes, ebooksRes, quizzesRes, attemptsRes, annRes] = await Promise.all([
-      apiRequest<{ classes: ClassRoom[]; subjects: Subject[]; categories: EbookCategory[]; settings: SchoolSettings }>('/api/meta'),
-      apiRequest<{ ebooks: Ebook[] }>('/api/ebooks'),
-      apiRequest<{ quizzes: EnrichedQuiz[] }>('/api/quizzes'),
-      apiRequest<{ attempts: EnrichedAttempt[] }>('/api/quiz-attempts'),
-      apiRequest<{ announcements: Announcement[] }>('/api/announcements'),
-    ]);
+    setWorkspaceLoading(true);
+    setWorkspaceError(null);
+    try {
+      const ws = await apiRequest<{
+        classes: ClassRoom[];
+        subjects: Subject[];
+        categories: EbookCategory[];
+        settings: SchoolSettings;
+        ebooks: Ebook[];
+        quizzes: EnrichedQuiz[];
+        attempts: EnrichedAttempt[];
+        announcements: Announcement[];
+        studentDashboard?: StudentDashboardData;
+        analytics?: AnalyticsSummary;
+        studentMonitoring?: StudentMonitorRow[];
+        users?: SafeUser[];
+        logs?: ActivityLog[];
+      }>('/api/workspace');
 
-    setClasses(metaRes.classes);
-    setSubjects(metaRes.subjects);
-    setCategories(metaRes.categories);
-    setSettings(metaRes.settings);
-    setEbooks(ebooksRes.ebooks);
-    setQuizzes(quizzesRes.quizzes);
-    setAttempts(attemptsRes.attempts);
-    setAnnouncements(annRes.announcements);
+      setClasses(ws.classes);
+      setSubjects(ws.subjects);
+      setCategories(ws.categories);
+      setSettings(ws.settings);
+      setEbooks(ws.ebooks);
+      setQuizzes(ws.quizzes);
+      setAttempts(ws.attempts);
+      setAnnouncements(ws.announcements);
 
-    if (currentUser.role === 'siswa') {
-      const dash = await apiRequest<StudentDashboardData>('/api/student/dashboard');
-      setStudentDashboard(dash);
-    } else if (currentUser.role === 'guru') {
-      const an = await apiRequest<{ analytics: AnalyticsSummary; studentMonitoring: StudentMonitorRow[] }>('/api/analytics');
-      setAnalytics(an.analytics);
-      setStudentMonitoring(an.studentMonitoring);
-    } else if (currentUser.role === 'admin') {
-      const [an, usrRes, logsRes] = await Promise.all([
-        apiRequest<{ analytics: AnalyticsSummary; studentMonitoring: StudentMonitorRow[] }>('/api/analytics'),
-        apiRequest<{ users: SafeUser[] }>('/api/admin/users'),
-        apiRequest<{ logs: ActivityLog[] }>('/api/admin/activity-logs'),
-      ]);
-      setAnalytics(an.analytics);
-      setStudentMonitoring(an.studentMonitoring);
-      setAdminUsers(usrRes.users);
-      setActivityLogs(logsRes.logs);
+      if (currentUser.role === 'siswa' && ws.studentDashboard) {
+        setStudentDashboard(ws.studentDashboard);
+      } else if (currentUser.role === 'guru') {
+        if (ws.analytics) setAnalytics(ws.analytics);
+        if (ws.studentMonitoring) setStudentMonitoring(ws.studentMonitoring);
+      } else if (currentUser.role === 'admin') {
+        if (ws.analytics) setAnalytics(ws.analytics);
+        if (ws.studentMonitoring) setStudentMonitoring(ws.studentMonitoring);
+        if (ws.users) setAdminUsers(ws.users);
+        if (ws.logs) setActivityLogs(ws.logs);
+      }
+    } catch (err) {
+      console.error('Failed to load workspace:', err);
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Gagal memuat data dashboard dari server.';
+      setWorkspaceError(message);
+    } finally {
+      setWorkspaceLoading(false);
     }
   }, []);
 
   const handleLoginSuccess = async (token: string, loggedUser: SafeUser) => {
     setAuthToken(token);
     setUser(loggedUser);
+    setStudentDashboard(null);
+    setAnalytics(null);
+    setWorkspaceError(null);
     const startPage = defaultPageForRole(loggedUser.role);
     setActivePage(startPage);
     setViewMode('app');
@@ -226,6 +245,9 @@ export default function App() {
     setAuthToken(null);
     await signOutFirebase();
     setUser(null);
+    setStudentDashboard(null);
+    setAnalytics(null);
+    setWorkspaceError(null);
     setActiveBookBundle(null);
     setActiveQuizId(null);
     setViewMode('landing');
@@ -350,6 +372,50 @@ export default function App() {
         onNavigate={handleNavigate}
         onLogout={handleLogout}
       >
+        {/* ======================== LOADING & ERROR STATE ======================== */}
+        {((user.role === 'siswa' && activePage === 'student-dashboard' && !studentDashboard) ||
+          (user.role === 'guru' && activePage === 'teacher-dashboard' && !analytics) ||
+          (user.role === 'admin' && activePage === 'admin-dashboard' && !analytics)) && (
+          <div className="min-h-[360px] flex items-center justify-center">
+            {workspaceError && !workspaceLoading ? (
+              <div className="max-w-md w-full bg-white dark:bg-[#111C18] border border-slate-200 dark:border-emerald-900/40 rounded-2xl p-6 text-center space-y-4">
+                <div className="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto font-bold text-lg">
+                  !
+                </div>
+                <div className="space-y-1">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                    Gagal Memuat {PAGE_TITLES[activePage] || 'Dashboard'}
+                  </h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{workspaceError}</p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => loadWorkspaceData(user)}
+                    className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Muat Ulang Data
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Masuk Kembali
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center space-y-3">
+                <div className="w-8 h-8 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto" />
+                <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                  Memuat {PAGE_TITLES[activePage] || 'Dashboard'}...
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* ======================== SISWA PAGES ======================== */}
         {user.role === 'siswa' && activePage === 'student-dashboard' && studentDashboard && (
           <StudentDashboardView

@@ -516,6 +516,168 @@ export function createApiApp(): express.Express {
     });
   });
 
+  // Single atomic workspace payload (reduces 6-8 parallel serverless calls on login to 1)
+  app.get('/api/workspace', requireAuth, (req: AuthRequest, res) => {
+    const db = getDb();
+    const user = req.authUser!;
+
+    let ebooks = [...db.ebooks];
+    if (user.role === 'siswa') {
+      ebooks = ebooks.filter((e) => e.status === 'approved');
+    } else if (user.role === 'guru') {
+      ebooks = ebooks.filter((e) => e.status === 'approved' || e.uploadedBy === user.id);
+    }
+
+    let rawQuizzes = [...db.quizzes];
+    if (user.role === 'siswa') {
+      rawQuizzes = rawQuizzes.filter((q) => q.isPublished);
+    }
+    const quizzes = rawQuizzes.map((q) => ({
+      ...q,
+      questionCount: db.questions.filter((item) => item.quizId === q.id).length,
+      ebookTitle: db.ebooks.find((e) => e.id === q.ebookId)?.title ?? '-',
+      subjectName: db.subjects.find((s) => s.id === q.subjectId)?.name ?? '-',
+      className: db.classes.find((c) => c.id === q.classId)?.name ?? 'Semua Kelas',
+      attemptCount: db.quiz_attempts.filter((a) => a.quizId === q.id).length,
+    }));
+
+    let rawAttempts = [...db.quiz_attempts];
+    if (user.role === 'siswa') {
+      rawAttempts = rawAttempts.filter((a) => a.userId === user.id);
+    }
+    const attempts = rawAttempts.map((a) => {
+      const student = db.users.find((u) => u.id === a.userId);
+      const sp = db.student_profiles.find((p) => p.userId === a.userId);
+      const quiz = db.quizzes.find((q) => q.id === a.quizId);
+      return {
+        ...a,
+        studentName: student?.fullName ?? 'Siswa',
+        className: sp ? db.classes.find((c) => c.id === sp.classId)?.name ?? '-' : '-',
+        quizTitle: quiz?.title ?? 'Kuis',
+        subjectName: quiz ? db.subjects.find((s) => s.id === quiz.subjectId)?.name ?? '-' : '-',
+      };
+    });
+
+    let announcements = [...db.announcements].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    if (user.role === 'siswa') {
+      const cls = user.studentProfile?.classId;
+      announcements = announcements.filter((a) => a.targetClassId === 'all' || a.targetClassId === cls);
+    }
+
+    const analytics = calculateAnalyticsSummary({
+      users: db.users,
+      studentProfiles: db.student_profiles,
+      classes: db.classes,
+      subjects: db.subjects,
+      ebooks: db.ebooks,
+      readingProgress: db.reading_progress,
+      quizAttempts: db.quiz_attempts,
+      readingNotes: db.reading_notes,
+    });
+
+    if (user.role === 'siswa') {
+      const myProgress = db.reading_progress
+        .filter((p) => p.userId === user.id)
+        .sort((a, b) => b.lastReadAt.localeCompare(a.lastReadAt));
+      const myFavorites = db.favorites.filter((f) => f.userId === user.id);
+      const myBookmarks = db.bookmarks.filter((b) => b.userId === user.id);
+      const myNotes = db.reading_notes.filter((n) => n.userId === user.id);
+      const myAttempts = db.quiz_attempts
+        .filter((a) => a.userId === user.id)
+        .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+      const points = computeReadingPoints(myProgress, myAttempts, myNotes.length);
+      const weeklyTarget = user.studentProfile?.weeklyTargetPages ?? 25;
+      const totalPagesRead = myProgress.reduce((acc, p) => acc + p.pagesReadCount, 0);
+      const achievements = evaluateStudentAchievements({
+        progressList: myProgress,
+        attemptsList: myAttempts,
+        notesList: myNotes,
+        weeklyTargetPages: weeklyTarget,
+      });
+
+      return res.json({
+        classes: db.classes,
+        subjects: db.subjects,
+        categories: db.ebook_categories,
+        settings: db.school_settings,
+        ebooks,
+        quizzes,
+        attempts,
+        announcements,
+        studentDashboard: {
+          points,
+          weeklyTargetPages: weeklyTarget,
+          totalPagesRead,
+          booksCompleted: myProgress.filter((p) => p.completed).length,
+          progress: myProgress,
+          favorites: myFavorites,
+          bookmarks: myBookmarks,
+          notes: myNotes,
+          attempts: myAttempts,
+          achievements,
+          leaderboard: analytics.topStudents,
+          announcements,
+        },
+      });
+    }
+
+    const studentMonitoring = db.users
+      .filter((u) => u.role === 'siswa')
+      .map((u) => {
+        const sp = db.student_profiles.find((p) => p.userId === u.id);
+        const prog = db.reading_progress.filter((p) => p.userId === u.id);
+        const att = db.quiz_attempts.filter((a) => a.userId === u.id);
+        const notes = db.reading_notes.filter((n) => n.userId === u.id);
+        return {
+          userId: u.id,
+          fullName: u.fullName,
+          email: u.email,
+          nisn: sp?.nisn ?? '-',
+          classId: sp?.classId ?? '',
+          className: sp ? db.classes.find((c) => c.id === sp.classId)?.name ?? '-' : '-',
+          isActive: u.isActive,
+          booksStarted: prog.length,
+          booksCompleted: prog.filter((p) => p.completed).length,
+          pagesRead: prog.reduce((acc, p) => acc + p.pagesReadCount, 0),
+          quizzesTaken: att.length,
+          avgQuizScore: att.length > 0 ? Math.round(att.reduce((acc, a) => acc + a.score, 0) / att.length) : 0,
+          points: computeReadingPoints(prog, att, notes.length),
+          lastActiveAt: u.lastLoginAt || u.createdAt,
+        };
+      });
+
+    if (user.role === 'admin') {
+      const users = db.users.map((u) => toSafeUser(db, u.id)).filter(Boolean);
+      return res.json({
+        classes: db.classes,
+        subjects: db.subjects,
+        categories: db.ebook_categories,
+        settings: db.school_settings,
+        ebooks,
+        quizzes,
+        attempts,
+        announcements,
+        analytics,
+        studentMonitoring,
+        users,
+        logs: db.activity_logs,
+      });
+    }
+
+    return res.json({
+      classes: db.classes,
+      subjects: db.subjects,
+      categories: db.ebook_categories,
+      settings: db.school_settings,
+      ebooks,
+      quizzes,
+      attempts,
+      announcements,
+      analytics,
+      studentMonitoring,
+    });
+  });
+
   app.get('/api/ebooks', requireAuth, (req: AuthRequest, res) => {
     const db = getDb();
     const user = req.authUser!;

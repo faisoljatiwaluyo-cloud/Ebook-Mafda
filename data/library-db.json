@@ -24,7 +24,7 @@
       "avatarColor": "#065F46",
       "phone": "0813-2702-1101",
       "createdAt": "2026-07-02T07:00:00.000Z",
-      "lastLoginAt": "2026-12-01T05:37:44.721Z",
+      "lastLoginAt": "2026-12-01T07:32:42.269Z",
       "passwordHash": "5a271f94006a000b84b407d89a3601868a1a705e36fcc8879148dc8a38f7767334a7e284bc652989f6f8a02070dccad59bf871b9944199d223f64e5835a4696a",
       "passwordSalt": "2eee322c1fc8b37a69255aa1e202cd48",
       "passwordUpdatedAt": "2026-12-01T05:37:42.263Z"
@@ -67,7 +67,7 @@
       "avatarColor": "#059669",
       "phone": "0856-4700-0101",
       "createdAt": "2026-07-10T07:00:00.000Z",
-      "lastLoginAt": "2026-12-01T05:37:43.518Z",
+      "lastLoginAt": "2026-12-01T07:32:45.562Z",
       "passwordHash": "69913dd8e33088252cfba20dd14d8392389f0bbc0419f0628c4ba712ae983efd4a1bbf9040f607df01a4a3ba9d3183519d652340a961aafb84d03a8873d60be8",
       "passwordSalt": "1f8778f882f11796bbaecf5e7893bebc",
       "passwordUpdatedAt": "2026-12-01T05:37:37.253Z"
@@ -1640,6 +1640,56 @@
   ],
   "achievements": [],
   "activity_logs": [
+    {
+      "id": "log-c9ff4e05",
+      "userId": "usr-siswa-1",
+      "userName": "Aisyah Nurul Hidayah",
+      "userRole": "siswa",
+      "action": "DEMO_LOGIN",
+      "targetType": "session",
+      "details": "Masuk menggunakan akun pengujian siswa: Aisyah Nurul Hidayah",
+      "createdAt": "2026-12-01T07:32:45.562Z"
+    },
+    {
+      "id": "log-e4f77e61",
+      "userId": "usr-guru-1",
+      "userName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "userRole": "guru",
+      "action": "DEMO_LOGIN",
+      "targetType": "session",
+      "details": "Masuk menggunakan akun pengujian guru: Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "createdAt": "2026-12-01T07:32:42.269Z"
+    },
+    {
+      "id": "log-3c560bf4",
+      "userId": "usr-guru-1",
+      "userName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "userRole": "guru",
+      "action": "DEMO_LOGIN",
+      "targetType": "session",
+      "details": "Masuk menggunakan akun pengujian guru: Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "createdAt": "2026-12-01T07:31:50.260Z"
+    },
+    {
+      "id": "log-9d466ef2",
+      "userId": "usr-guru-1",
+      "userName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "userRole": "guru",
+      "action": "DEMO_LOGIN",
+      "targetType": "session",
+      "details": "Masuk menggunakan akun pengujian guru: Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "createdAt": "2026-12-01T07:26:46.919Z"
+    },
+    {
+      "id": "log-d0afe6a3",
+      "userId": "usr-guru-1",
+      "userName": "Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "userRole": "guru",
+      "action": "DEMO_LOGIN",
+      "targetType": "session",
+      "details": "Masuk menggunakan akun pengujian guru: Ust. Ahmad Fauzi, S.Ag., M.Pd.I",
+      "createdAt": "2026-12-01T07:25:22.452Z"
+    },
     {
       "id": "log-37e726f2",
       "userId": "usr-guru-1",
