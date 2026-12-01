@@ -1,14 +1,20 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { ActivityLog, LibraryDatabase, SafeUser, UserRole } from '../src/types/library.ts';
 import { deriveDefaultUsername } from '../src/utils/libraryLogic.ts';
 import { createInitialDatabase, SAMPLE_PDF_SPECS } from './seedData.ts';
 import { ensureSamplePdfFile } from './pdfGenerator.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const RUNTIME_BASE_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), 'mafatihul-huda-library')
+  : process.cwd();
+
+const DATA_DIR = path.resolve(RUNTIME_BASE_DIR, 'data');
 const DB_FILE = path.join(DATA_DIR, 'library-db.json');
-export const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
+export const UPLOADS_DIR = path.resolve(RUNTIME_BASE_DIR, 'uploads');
 export const PDF_DIR = path.join(UPLOADS_DIR, 'pdfs');
 export const MEDIA_DIR = path.join(UPLOADS_DIR, 'media');
 
@@ -16,6 +22,12 @@ const SESSION_SECRET =
   process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16
     ? process.env.SESSION_SECRET.trim()
     : crypto.randomBytes(32).toString('hex');
+
+if (IS_VERCEL && !(process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16)) {
+  console.warn(
+    '[Mafatihul Huda] SESSION_SECRET belum disetel (minimal 16 karakter) di Vercel Environment Variables. Sesi login dapat berakhir saat serverless cold start.'
+  );
+}
 
 interface SessionPayload {
   userId: string;
@@ -26,15 +38,27 @@ interface SessionPayload {
 const resetTokens = new Map<string, { email: string; code: string; expiresAt: number }>();
 
 let cachedDb: LibraryDatabase | null = null;
+let initPromise: Promise<LibraryDatabase> | null = null;
 
-export async function initializeStore(): Promise<LibraryDatabase> {
+export async function ensureSamplePdfByFilename(filename: string): Promise<void> {
+  const safeName = path.basename(filename);
+  const spec = SAMPLE_PDF_SPECS.find((s) => s.filename === safeName);
+  if (!spec) return;
+  fs.mkdirSync(PDF_DIR, { recursive: true });
+  await ensureSamplePdfFile(PDF_DIR, spec);
+}
+
+async function performInitializeStore(): Promise<LibraryDatabase> {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.mkdirSync(PDF_DIR, { recursive: true });
   fs.mkdirSync(MEDIA_DIR, { recursive: true });
 
-  // Ensure all 10 authentic multi-page Indonesian sample PDFs exist on disk
-  for (const spec of SAMPLE_PDF_SPECS) {
-    await ensureSamplePdfFile(PDF_DIR, spec);
+  // Pre-generate sample PDFs eagerly on persistent servers; on Vercel Serverless,
+  // generate lazily in /api/files/pdf/:id to keep cold starts fast.
+  if (!IS_VERCEL) {
+    for (const spec of SAMPLE_PDF_SPECS) {
+      await ensureSamplePdfFile(PDF_DIR, spec);
+    }
   }
 
   if (fs.existsSync(DB_FILE)) {
@@ -73,6 +97,17 @@ export async function initializeStore(): Promise<LibraryDatabase> {
   cachedDb = createInitialDatabase();
   saveDb();
   return cachedDb;
+}
+
+export async function initializeStore(): Promise<LibraryDatabase> {
+  if (cachedDb) return cachedDb;
+  if (!initPromise) {
+    initPromise = performInitializeStore().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
 }
 
 export function getDb(): LibraryDatabase {

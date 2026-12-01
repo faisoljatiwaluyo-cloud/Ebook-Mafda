@@ -118,6 +118,8 @@ function defaultPageForRole(role: SafeUser['role']): string {
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [bootstrap, setBootstrap] = useState<PublicBootstrap | null>(null);
+  const [bootstrapError, setBootstrapError] = useState<string | null>(null);
+  const [bootstrapLoading, setBootstrapLoading] = useState(true);
   const [viewMode, setViewMode] = useState<'landing' | 'login' | 'app'>('landing');
   const [user, setUser] = useState<SafeUser | null>(null);
   const [activePage, setActivePage] = useState('student-dashboard');
@@ -148,16 +150,29 @@ export default function App() {
   }, [darkMode]);
 
   const loadBootstrap = useCallback(async () => {
-    const data = await apiRequest<PublicBootstrap>('/api/public/bootstrap');
-    setBootstrap(data);
-    setSettings(data.settings);
-    setClasses(data.classes);
-    setSubjects(data.subjects);
-    setCategories(data.categories);
+    setBootstrapLoading(true);
+    setBootstrapError(null);
+    try {
+      const data = await apiRequest<PublicBootstrap>('/api/public/bootstrap');
+      setBootstrap(data);
+      setSettings(data.settings);
+      setClasses(data.classes);
+      setSubjects(data.subjects);
+      setCategories(data.categories);
+    } catch (err) {
+      console.error('Failed to bootstrap:', err);
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Gagal terhubung ke server Mafatihul Huda Digital Library.';
+      setBootstrapError(message);
+    } finally {
+      setBootstrapLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    loadBootstrap().catch((err) => console.error('Failed to bootstrap:', err));
+    loadBootstrap();
   }, [loadBootstrap]);
 
   const loadWorkspaceData = useCallback(async (currentUser: SafeUser) => {
@@ -260,13 +275,39 @@ export default function App() {
 
   if (!bootstrap || !settings) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAF9] dark:bg-[#0B1210]">
-        <div className="text-center space-y-3">
-          <div className="w-9 h-9 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
-            Memuat Mafatihul Huda Digital Library...
-          </p>
-        </div>
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAF9] dark:bg-[#0B1210] px-4">
+        {bootstrapError && !bootstrapLoading ? (
+          <div className="max-w-md w-full bg-white dark:bg-[#111C18] border border-slate-200 dark:border-emerald-900/40 rounded-2xl p-6 shadow-sm text-center space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto font-bold text-xl">
+              !
+            </div>
+            <div className="space-y-1.5">
+              <h1 className="text-lg font-bold text-slate-900 dark:text-white">
+                Gagal Memuat Perpustakaan Digital
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                {bootstrapError}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-500">
+                Pastikan layanan API (<code className="font-mono">/api/public/bootstrap</code>) tersedia dan koneksi internet Anda stabil.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => loadBootstrap()}
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Coba Muat Ulang
+            </button>
+          </div>
+        ) : (
+          <div className="text-center space-y-3">
+            <div className="w-9 h-9 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+              Memuat Mafatihul Huda Digital Library...
+            </p>
+          </div>
+        )}
       </div>
     );
   }
